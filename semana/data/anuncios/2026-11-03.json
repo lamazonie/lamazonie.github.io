@@ -1,0 +1,868 @@
+{
+ "periodo": "03 a 09/11",
+ "atualizado": "10/11/2026",
+ "manchete": "Sete dias fechados na meta. O formato da semana é o meme com oferta na tela; a VSL e o estático carregam metade da entrega e precisam de irmãos.",
+ "nota": "Base de 7 dias (terça a segunda), comparada com os 7 anteriores. Esta página é pro time de edição e design: traz entrega e criativo, sem números de venda. Categoria e decisão vêm do painel interno do mesmo período. Pausa só acontece com o OK do Pedro.",
+ "anuncios_sub": "Todo anúncio com entrega relevante na semana, do que mais rodou pro que menos rodou. A etiqueta é automática pelo período; a decisão segue a regra de 14 dias (27/10 a 09/11).",
+ "resumo": [
+  [
+   "O formato da semana: meme com oferta na tela.",
+   "set-006 (Emily) e set-005 (Monique) foram as visitas que mais compraram da conta. Gancho mediano, história razoável, e só clica quem já quer. A frequência dos dois passou de 2: precisam de rostos novos no mesmo molde."
+  ],
+  [
+   "Melhor gancho e melhor história: o folículo.",
+   "IA_0008 parou 41% de quem viu e segurou 41% até o fim, o único vídeo ótimo nas duas coisas. Mostra o fio nascendo por dentro. Vale um segundo vídeo de mecanismo."
+  ],
+  [
+   "A VSL para o dedo e perde no caminho.",
+   "Gancho 36% (ótimo), história 29%: sete de cada dez que passam do gancho saem antes do fim, e ela paga o CPM mais caro. É um quarto da entrega. O corte de 15–20 s é o pedido número 1."
+  ],
+  [
+   "O ago07 cansou; o molde não.",
+   "Era o melhor do relatório passado e caiu na 11ª semana no ar. LA0026 (círculo “como era”) e LA0024 (trend) ocuparam o lugar. O POV + antes e depois volta com rosto novo."
+  ],
+  [
+   "Remarketing no limite.",
+   "A arte do carrinho apareceu quase 8 vezes pra cada pessoa na semana (teto é 8). Precisa de uma peça de prova social agora, antes da Black Friday."
+  ],
+  [
+   "O que mudou desde o último relatório.",
+   "ugc_0297 (Dia 0 × Dia 30) reagiu e saiu da lista de pausa. O humor do LA0027 começou a vender e saiu do “não repetir”, ainda com pouca base. A IA do espelho está pausada desde 02/11. Quem entra na limpa agora é o LA0031."
+  ]
+ ],
+ "levas": [
+  [
+   "Leva 1 · 10 a 15/11",
+   "Corte da VSL",
+   "1 a 2 cortes de 15–20 s",
+   "now"
+  ],
+  [
+   "Leva 1 · 10 a 15/11",
+   "3–4 UGC curtos + RMKT",
+   "memes novos, círculo, POV v2, estático de prova",
+   "now"
+  ],
+  [
+   "Leva 1 · 10 a 15/11",
+   "3 estáticos",
+   "moldes LA0001, meme, grade",
+   "now"
+  ],
+  [
+   "Leva 2 · até 18/11",
+   "Black Friday + IA",
+   "versões de BF dos campeões, mecanismo novo, falante v2",
+   "bf"
+  ]
+ ],
+ "anuncios": [
+  {
+   "codigo": "LA0035",
+   "categoria": "Abaixo do ideal",
+   "m": {
+    "g": 36,
+    "h": 29,
+    "c": 2.65,
+    "cpm": 76.55,
+    "f": 1.37
+   },
+   "tags": [
+    "watch",
+    "new"
+   ],
+   "tagx": "corte 15–20 s · prioridade 1",
+   "why": "Maior entrega da campanha (um quarto de tudo). Gancho e CTR ótimos, frequência baixa, mas a história é só boa pra 101 s: a maioria sai antes da oferta, e o CPM é o mais caro da prospecção. Melhorou na semana, mas nos 14 dias segue abaixo da média da campanha. Fica no ar enquanto o corte curto não entra."
+  },
+  {
+   "codigo": "LA0001",
+   "categoria": "Campeão",
+   "m": {
+    "c": 1.2,
+    "cpm": 33.05,
+    "f": 1.81
+   },
+   "tags": [
+    "keep",
+    "new"
+   ],
+   "tagx": "3 estáticos irmãos",
+   "why": "Segundo em entrega, CPM bom e o único formato que abre e fecha venda com volume. Está na 7ª semana e a frequência encostou em 2: ainda não cansou, mas é uma imagem só carregando um quarto da conta. Os irmãos precisam entrar antes."
+  },
+  {
+   "codigo": "LA0003",
+   "categoria": "Campeão",
+   "m": {
+    "g": 41,
+    "h": 41,
+    "c": 2.67,
+    "cpm": 47.65,
+    "f": 1.18
+   },
+   "tags": [
+    "keep",
+    "new"
+   ],
+   "tagx": "irmão de mecanismo",
+   "why": "O melhor vídeo da conta em atenção: gancho, história e CTR ótimos ao mesmo tempo, e a visita mais barata. Mostrar o fio nascendo por dentro segura a pessoa até o fim. Pedido: um segundo vídeo no mesmo estilo."
+  },
+  {
+   "codigo": "LA0026",
+   "categoria": "Campeão",
+   "m": {
+    "g": 24,
+    "h": 16,
+    "c": 1.02,
+    "cpm": 32.99,
+    "f": 1.71
+   },
+   "tags": [
+    "scale"
+   ],
+   "tagx": "molde UGC",
+   "why": "A Meta quadruplicou a entrega dele e ele continuou vendendo. Gancho e história fracos, CTR no limite do bom: quem clica é quem já decidiu. O círculo com o “como era” no canto é o que convence. Replicar com outra criadora."
+  },
+  {
+   "codigo": "LA0024",
+   "categoria": "Campeão",
+   "m": {
+    "g": 29,
+    "h": 25,
+    "c": 1.16,
+    "cpm": 43.37,
+    "f": 1.36
+   },
+   "tags": [
+    "scale"
+   ],
+   "tagx": "molde UGC",
+   "why": "O UGC mais estável das duas semanas. Gancho, história e CTR todos na faixa boa, sem pico e sem queda. Trend em cima, antes e depois no topo, 10 s. Duas variações sem música comercial."
+  },
+  {
+   "codigo": "LA0023",
+   "categoria": "Abaixo do ideal",
+   "m": {
+    "g": 18,
+    "h": 21,
+    "c": 1.13,
+    "cpm": 29.76,
+    "f": 1.97
+   },
+   "tags": [
+    "watch"
+   ],
+   "tagx": "raspando a regra",
+   "why": "CPM mais barato dos vídeos, mas gancho e história ruins, e a visita dele comprou menos nesta semana. Está no limite da regra de pausa. Sem versão nova em vídeo; a grade de antes e depois vira estático."
+  },
+  {
+   "codigo": "LA0010",
+   "categoria": "Campeão",
+   "m": {
+    "g": 26,
+    "h": 30,
+    "c": 2.05,
+    "cpm": 79.36,
+    "f": 2.11
+   },
+   "tags": [
+    "scale"
+   ],
+   "tagx": "formato da semana",
+   "why": "Meme “eu e as que não precisam mais preencher” com a oferta escrita na tela. CPM caro e mesmo assim uma das visitas que mais compram. A frequência passou de 2: o público dele já viu. Mesmo molde, rosto novo."
+  },
+  {
+   "codigo": "LA0007",
+   "categoria": "Não repetir",
+   "m": {
+    "g": 16,
+    "h": 21,
+    "c": 0.81,
+    "cpm": 31.81,
+    "f": 1.85
+   },
+   "tags": [
+    "watch"
+   ],
+   "tagx": "cansou · v2 com rosto novo",
+   "why": "Era o campeão do relatório passado. Na 11ª semana no ar, caiu: a visita dele comprou menos e ele parou de trazer gente nova. Não é pra descartar o formato (POV + antes e depois, 12 s); é pra refazer com outra pessoa."
+  },
+  {
+   "codigo": "LA0011",
+   "categoria": "Campeão",
+   "m": {
+    "g": 23,
+    "h": 25,
+    "c": 1.51,
+    "cpm": 60.01,
+    "f": 2.18
+   },
+   "tags": [
+    "scale"
+   ],
+   "tagx": "formato da semana",
+   "why": "O melhor fechamento da semana: a visita que mais comprou da conta inteira. Mesmo meme do set-005 com a Emily. Frequência 2,2: pede versão nova com outra criadora."
+  },
+  {
+   "codigo": "LA0013",
+   "categoria": "Campeão",
+   "m": {
+    "g": 39,
+    "h": 31,
+    "c": 2.12,
+    "cpm": 45.21,
+    "f": 1.12
+   },
+   "tags": [
+    "keep",
+    "new"
+   ],
+   "tagx": "v2 curta na leva 2",
+   "why": "Recuperou forte na semana e saiu da beira da pausa. Segundo melhor gancho e segunda melhor história da conta. Ainda fecha mais do que abre: a v2 de até 30 s leva a oferta pra tela desde o começo."
+  },
+  {
+   "codigo": "LA0016",
+   "categoria": "Remarketing",
+   "m": {
+    "c": 2.53,
+    "cpm": 113.5,
+    "f": 7.86
+   },
+   "tags": [
+    "keep",
+    "new"
+   ],
+   "tagx": "peça nova urgente",
+   "why": "Frequência 7,9 com teto de 8 e CPM acima de R$ 110: a mesma arte, pras mesmas pessoas, quase 8 vezes na semana, e o resultado caindo. Pedido número 3: estático de prova social pra alternar."
+  },
+  {
+   "codigo": "LA0031",
+   "categoria": "Não repetir",
+   "m": {
+    "g": 37,
+    "h": 18,
+    "c": 2.5,
+    "cpm": 63.44,
+    "f": 1.31
+   },
+   "tags": [
+    "pause"
+   ],
+   "tagx": "proposta, aguarda OK",
+   "why": "Gancho ótimo (“surreal o resultado”) e história ruim: 64 s de depoimento falado não seguram, e quem clica não compra. Abaixo da média da campanha por 14 dias seguidos. É o candidato da limpa desta semana."
+  },
+  {
+   "codigo": "LA0012",
+   "categoria": "Campeão",
+   "m": {
+    "g": 22,
+    "h": 24,
+    "c": 2.71,
+    "cpm": 42.05,
+    "f": 1.34
+   },
+   "tags": [
+    "watch"
+   ],
+   "tagx": "saiu da lista de pausa",
+   "why": "Era o candidato a pausa no relatório passado e reagiu na semana. A base ainda é pequena pra chamar de campeão de verdade. Fica mais uma semana em observação; sem versão nova por enquanto."
+  },
+  {
+   "codigo": "LA0027",
+   "categoria": "Campeão",
+   "m": {
+    "g": 25,
+    "h": 19,
+    "c": 1.07,
+    "cpm": 43.12,
+    "f": 1.51
+   },
+   "tags": [
+    "watch"
+   ],
+   "tagx": "pouca base · saiu do “não repetir”",
+   "why": "O humor “medo de nascer barba” começou a receber entrega e veio vendendo bem. São poucas vendas ainda, então não é molde, mas eu tinha colocado como “ri, não compra” e a semana não confirmou isso."
+  },
+  {
+   "codigo": "LA0030",
+   "categoria": "Abaixo do ideal",
+   "m": {
+    "g": 21,
+    "h": 19,
+    "c": 0.86,
+    "cpm": 33.47,
+    "f": 1.34
+   },
+   "tags": [
+    "watch"
+   ],
+   "tagx": "pouca base",
+   "why": "Pouca entrega e poucas vendas: sem veredito. Gancho e história fracos. Deixa a Meta decidir; não vale versão nova."
+  },
+  {
+   "codigo": "LA0022",
+   "categoria": "Pouca verba",
+   "m": {
+    "g": 34,
+    "h": 5,
+    "c": 0.69,
+    "cpm": 28.64
+   },
+   "tags": [
+    "pause"
+   ],
+   "tagx": "tirar",
+   "why": "Sem venda há três semanas. Gancho bom, história 5%: três antes e depois em sequência sem nada que segure. Sai na limpa."
+  },
+  {
+   "codigo": "LA0032",
+   "categoria": "Pouca verba",
+   "m": {
+    "g": 15,
+    "h": 7,
+    "c": 0.55,
+    "cpm": 21.68
+   },
+   "tags": [
+    "pause"
+   ],
+   "tagx": "tirar",
+   "why": "Texto na tela + close: não para o dedo, não segura e não gera clique. Sai na limpa."
+  },
+  {
+   "codigo": "LA0019",
+   "categoria": "Pouca verba",
+   "m": {
+    "g": 34,
+    "h": 11,
+    "c": 1.1,
+    "cpm": 40.92
+   },
+   "tags": [
+    "pause"
+   ],
+   "tagx": "tirar",
+   "why": "Abertura promete, o meio não segura (história 11%). Quase sem entrega há duas semanas. Sai na limpa."
+  }
+ ],
+ "ganchos_atencao": [
+  {
+   "codigo": "LA0003",
+   "rank": "1º gancho · 1ª história",
+   "q": "Dentro do folículo: o fio nascendo",
+   "w": "Mecanismo visual. O único ótimo em gancho e em história.",
+   "m": {
+    "g": 41,
+    "h": 41,
+    "c": 2.67
+   }
+  },
+  {
+   "codigo": "LA0013",
+   "rank": "2º gancho · 2ª história",
+   "q": "“Me rabiscar com…” — a sobrancelha que fala",
+   "w": "Personagem inesperado; a pessoa fica pra ver a reclamação.",
+   "m": {
+    "g": 39,
+    "h": 31,
+    "c": 2.12
+   }
+  },
+  {
+   "codigo": "LA0031",
+   "rank": "3º gancho",
+   "q": "“Gente, surreal o resultado…”",
+   "w": "Cara na câmera para o dedo; 64 s de fala perdem a pessoa.",
+   "m": {
+    "g": 37,
+    "h": 18,
+    "c": 2.5
+   }
+  },
+  {
+   "codigo": "LA0035",
+   "rank": "4º gancho · 4ª história",
+   "q": "“Ou nasce fio, ou seu dinheiro de volta”",
+   "w": "Garantia na abertura. Funciona; o comprimento não.",
+   "m": {
+    "g": 36,
+    "h": 29,
+    "c": 2.65
+   }
+  },
+  {
+   "codigo": "LA0010",
+   "rank": "3ª história",
+   "q": "“Eu e as que não precisam mais preencher”",
+   "w": "11 s: curto o bastante pra quase um terço ver inteiro.",
+   "m": {
+    "g": 26,
+    "h": 30,
+    "c": 2.05
+   }
+  }
+ ],
+ "ganchos_venda": [
+  {
+   "codigo": "LA0011",
+   "rank": "1º",
+   "q": "“Eu e as que não precisam mais preencher” (Emily)",
+   "w": "Meme + oferta na tela. A visita que mais comprou na semana.",
+   "m": {
+    "g": 23,
+    "h": 25,
+    "c": 1.51
+   }
+  },
+  {
+   "codigo": "LA0010",
+   "rank": "2º",
+   "q": "“Eu e as que não precisam mais preencher” (Monique)",
+   "w": "Mesmo meme, outra criadora. Confirma que é o formato, não a pessoa.",
+   "m": {
+    "g": 26,
+    "h": 30,
+    "c": 2.05
+   }
+  },
+  {
+   "codigo": "LA0024",
+   "rank": "3º",
+   "q": "“Em um mundo cheio de mulheres com sobrancelhas…”",
+   "w": "Trend + antes e depois no topo. O mais estável.",
+   "m": {
+    "g": 29,
+    "h": 25,
+    "c": 1.16
+   }
+  },
+  {
+   "codigo": "LA0026",
+   "rank": "4º",
+   "q": "“Quando você decide ter uma sobrancelha mais preenchida”",
+   "w": "Círculo com o “como era”. Aguentou 4× mais entrega.",
+   "m": {
+    "g": 24,
+    "h": 16,
+    "c": 1.02
+   }
+  },
+  {
+   "codigo": "LA0001",
+   "rank": "5º",
+   "q": "“Precisando recuperar a sua sobrancelha?”",
+   "w": "Estático. Pergunta direta + produto + oferta.",
+   "m": {
+    "c": 1.2,
+    "cpm": 33.05
+   }
+  }
+ ],
+ "pat_atencao": "gancho alto vem de um personagem ou de um mecanismo inesperado nos 2 primeiros segundos. História alta só acontece quando o vídeo mostra uma coisa acontecendo (o fio nascendo, a sobrancelha reclamando) ou quando é curto (10–13 s). Depoimento falado longo ganha o gancho e perde a história.",
+ "pat_venda": "os que vendem têm 10–13 s, o resultado na tela desde o primeiro frame, uma frase de identidade em primeira pessoa (“eu e as que…”, “quando você decide…”) e a oferta escrita na tela. Gancho mediano e CTR baixo aqui são filtro, não defeito.",
+ "produzir_sub": "Pedidos na ordem de prioridade, com o molde que já funcionou, a especificação e os ingredientes de cada um. O porquê vem da semana 03 a 09/11.",
+ "pedidos": [
+  {
+   "t": "Corte da VSL em 15–20 s",
+   "sub": "Garantia na abertura, um antes e depois, oferta no fim.",
+   "moldes": [
+    [
+     "LA0035",
+     "VSL original, 101 s"
+    ]
+   ],
+   "spec": [
+    [
+     "duração",
+     "15–20 s",
+     "l1"
+    ],
+    [
+     "formato",
+     "9:16",
+     "l2"
+    ],
+    [
+     "qtd",
+     "1 a 2",
+     ""
+    ],
+    [
+     "abertura",
+     "garantia em 2 s",
+     ""
+    ],
+    [
+     "fim",
+     "cupom na tela",
+     ""
+    ]
+   ],
+   "ing": [
+    "Abrir com “Ou nasce fio, ou seu dinheiro de volta” falado e escrito",
+    "Um antes e depois real entre os segundos 3 e 8",
+    "Garantia + preço + cupom nos últimos 5 s",
+    "Segunda versão opcional: mesma abertura, outro antes e depois",
+    "Sem música licenciada"
+   ],
+   "why": "é um quarto da entrega da conta, com o CPM mais caro da prospecção. O gancho é ótimo (36%), mas a história é 29%: a maioria sai antes da oferta. O corte mantém o que para o dedo e tira o comprimento."
+  },
+  {
+   "t": "3 a 4 UGC curtos de 10–13 s",
+   "sub": "O formato da semana: meme com oferta na tela, mais o círculo e o POV com rosto novo.",
+   "moldes": [
+    [
+     "LA0011",
+     "meme Emily"
+    ],
+    [
+     "LA0010",
+     "meme Monique"
+    ],
+    [
+     "LA0026",
+     "círculo “como era”"
+    ],
+    [
+     "LA0024",
+     "trend + antes e depois"
+    ]
+   ],
+   "spec": [
+    [
+     "duração",
+     "10–13 s",
+     "l1"
+    ],
+    [
+     "formato",
+     "4:5 e 9:16",
+     "l2"
+    ],
+    [
+     "qtd",
+     "3 a 4",
+     ""
+    ],
+    [
+     "abertura",
+     "resultado no frame 1",
+     ""
+    ],
+    [
+     "oferta",
+     "escrita na tela",
+     ""
+    ]
+   ],
+   "ing": [
+    "2 memes novos “eu e as que…” com criadoras que ainda não rodaram",
+    "1 no molde do círculo “como era” (LA0026)",
+    "1 POV + antes e depois com rosto novo (o ago07 cansou, o molde não)",
+    "Antes e depois no canto ou no topo, nunca cobrindo a sobrancelha",
+    "Sem música comercial"
+   ],
+   "why": "os dois memes foram as visitas que mais compraram da conta, e a frequência deles passou de 2 — o público já viu. LA0026 aguentou 4× mais entrega e LA0024 é o mais estável. Mais peças iguais é o jeito de dar mais espaço pra esse formato."
+  },
+  {
+   "t": "Estático de prova social pro remarketing",
+   "sub": "Subiu de quinto pra terceiro: a arte atual chegou no teto de frequência.",
+   "moldes": [
+    [
+     "LA0016",
+     "carrinho30 atual"
+    ],
+    [
+     "LA0038",
+     "garantia 60 dias"
+    ]
+   ],
+   "spec": [
+    [
+     "formato",
+     "4:5 e 9:16",
+     "l1"
+    ],
+    [
+     "qtd",
+     "1 a 2",
+     "l2"
+    ],
+    [
+     "texto",
+     "depoimento de 1 linha + nome",
+     ""
+    ],
+    [
+     "prova",
+     "antes e depois real",
+     ""
+    ],
+    [
+     "oferta",
+     "R$ 30 OFF · CARRINHO30",
+     ""
+    ]
+   ],
+   "ing": [
+    "Depoimento curto de cliente real + antes e depois ao lado",
+    "Garantia em uma linha",
+    "Mesmo cupom do carrinho30",
+    "Deixar pronta também uma versão sem cupom (pra um público novo que o Pedro vai criar)"
+   ],
+   "why": "frequência 7,9 com teto de 8 e CPM acima de R$ 110: as mesmas pessoas viram a mesma arte quase 8 vezes na semana. Já existe uma peça de garantia rodando junto; falta uma de prova."
+  },
+  {
+   "t": "3 estáticos novos",
+   "sub": "Irmãos do LA0001, que carrega um quarto da entrega sozinho.",
+   "moldes": [
+    [
+     "LA0001",
+     "pergunta direta"
+    ],
+    [
+     "LA0041",
+     "meme da Monique"
+    ],
+    [
+     "LA0023",
+     "grade de antes e depois"
+    ]
+   ],
+   "spec": [
+    [
+     "formato",
+     "4:5 e 9:16",
+     "l1"
+    ],
+    [
+     "qtd",
+     "3",
+     "l2"
+    ],
+    [
+     "texto",
+     "1 pergunta, até 7 palavras",
+     ""
+    ],
+    [
+     "produto",
+     "frasco em destaque",
+     ""
+    ]
+   ],
+   "ing": [
+    "Pergunta nova no molde do LA0001 (uma pergunta, produto, oferta)",
+    "O meme “eu e as que não precisam mais preencher” em imagem",
+    "Grade de 4 antes e depois com o produto no centro",
+    "Fundo claro, tipografia da marca, sem rosto cortado"
+   ],
+   "why": "tem CPM entre os mais baratos, o maior volume de impressões e é o mais estável da conta, mas está na 7ª semana com a frequência encostando em 2. Entrar com os irmãos antes de cansar, não depois."
+  },
+  {
+   "t": "Segundo vídeo de mecanismo e falante v2",
+   "sub": "Os dois melhores em gancho e história da conta. Leva 2.",
+   "moldes": [
+    [
+     "LA0003",
+     "folículo, 60 s"
+    ],
+    [
+     "LA0013",
+     "falante, 48 s"
+    ]
+   ],
+   "spec": [
+    [
+     "duração",
+     "até 30 s",
+     "l1"
+    ],
+    [
+     "formato",
+     "4:5 e 9:16",
+     "l2"
+    ],
+    [
+     "qtd",
+     "2",
+     ""
+    ],
+    [
+     "oferta",
+     "na tela desde o segundo 3",
+     ""
+    ]
+   ],
+   "ing": [
+    "Mecanismo: outra cena “por dentro” (o fio parado, o fio voltando), mesmo estilo do folículo",
+    "Falante: roteiro novo, mesma personagem e mesma voz",
+    "Cupom e preço na tela, não só no fim",
+    "A versão de 30 s da IA do espelho saiu da fila (ela está pausada)"
+   ],
+   "why": "o folículo é o único vídeo ótimo em gancho e em história (41% e 41%) e traz a visita mais barata. O falante vem logo atrás (39% e 31%). São os que abrem a porta pros curtos fecharem."
+  }
+ ],
+ "prontos": [
+  [
+   "LEO_T1 / T1b / T2",
+   "Cortes do Léo prontos na pasta",
+   "aguarda claims e autorizações",
+   "wait"
+  ],
+  [
+   "REMIX_A / REMIX_B",
+   "Remixes com música",
+   "só sem música licenciada",
+   "wait"
+  ],
+  [
+   "REMIX_C / REMIX_D",
+   "Remixes sem música",
+   "pode subir",
+   "ok"
+  ],
+  [
+   "LA0036",
+   "Vídeo longo",
+   "só se cortar pra até 30 s",
+   "wait"
+  ]
+ ],
+ "nao_repetir": [
+  [
+   "LA0031",
+   "Depoimento falado acima de 35 s",
+   "ganha o gancho, perde a história (18%)"
+  ],
+  [
+   "LA0022",
+   "3 antes e depois sem história",
+   "história 5%, sem venda"
+  ],
+  [
+   "LA0032",
+   "Texto na tela + close",
+   "não para o dedo nem gera clique"
+  ],
+  [
+   "LA0028",
+   "Micropigmentação",
+   "pausado em 29/10"
+  ],
+  [
+   "LA0034",
+   "UGC de cílios",
+   "público errado pro sérum de sobrancelha"
+  ],
+  [
+   "LA0037",
+   "Depoimento + zoom",
+   "37 s, pausado em 29/10"
+  ],
+  [
+   "LA0033",
+   "Depoimento em tela dividida",
+   "40 s, sem entrega"
+  ]
+ ],
+ "nao_repetir_regras": [
+  [
+   "Tier list / ranking",
+   "comparação de produtos não vende o nosso"
+  ],
+  [
+   "VSL acima de 60 s",
+   "a maioria sai antes da oferta"
+  ],
+  [
+   "Pinça e princesa",
+   "ângulos testados duas vezes, sem venda"
+  ],
+  [
+   "Lote de 15 de uma vez",
+   "a Meta não distribui; subir de 5 a 7 por vez"
+  ],
+  [
+   "Subir sem checar o dia 1",
+   "todo anúncio novo ganha leitura no dia seguinte"
+  ],
+  [
+   "Texto cobrindo a sobrancelha",
+   "o antes e depois é a prova; nada por cima"
+  ]
+ ],
+ "formatos": [
+  [
+   "LA0011",
+   "1",
+   "Meme + oferta na tela",
+   "10–13 s · frase “eu e as que…”",
+   "Produzir mais",
+   "ok",
+   "As duas versões foram as visitas que mais compraram. Pede rosto novo."
+  ],
+  [
+   "LA0026",
+   "2",
+   "UGC curto com antes e depois",
+   "10–13 s · círculo, trend ou POV",
+   "Produzir mais",
+   "ok",
+   "LA0026 e LA0024 firmes; o POV (ago07) cansou e volta com outra pessoa."
+  ],
+  [
+   "LA0001",
+   "3",
+   "Estático de pergunta direta",
+   "pergunta + produto + oferta",
+   "Produzir mais",
+   "ok",
+   "CPM entre os mais baratos e muito volume. Uma imagem só há 7 semanas: precisa de irmãos."
+  ],
+  [
+   "LA0003",
+   "4",
+   "Vídeo IA de mecanismo",
+   "até 30–60 s · mostra o fio por dentro",
+   "Produzir 1",
+   "ok",
+   "Melhor gancho e melhor história. Abre a porta pros curtos fecharem."
+  ],
+  [
+   "LA0013",
+   "5",
+   "Personagem (sobrancelha falante)",
+   "até 30 s",
+   "Versão curta",
+   "warn",
+   "Gancho e história altos; falta a oferta na tela."
+  ],
+  [
+   "LA0035",
+   "6",
+   "VSL com garantia",
+   "hoje 101 s",
+   "Só em corte",
+   "warn",
+   "O gancho funciona; o comprimento não. Cortar pra 15–20 s."
+  ],
+  [
+   "LA0031",
+   "7",
+   "Depoimento falado longo",
+   "35 s ou mais",
+   "Parar",
+   "bad",
+   "Ganha o gancho e perde a pessoa no meio. Três peças falharam."
+  ],
+  [
+   "LA0022",
+   "8",
+   "Sequência de antes e depois sem fala / texto + close",
+   "15–25 s",
+   "Parar",
+   "bad",
+   "Não segura (história 5–7%) e não gera clique."
+  ]
+ ]
+}

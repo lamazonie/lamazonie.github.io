@@ -75,6 +75,7 @@ prontos = ''.join(f'<div class="r"><div><b>{e(r[0])}</b><span>{e(r[1])}</span></
 nao = ''.join(f'<div class="it">{thumb(n[0], "th")}<span class="x">{e(n[1])}</span><span>{e(n[2])}</span></div>' for n in D['nao_repetir'])
 regras = ''.join(f'<div><b>{e(r[0])}</b><span>{e(r[1])}</span></div>' for r in D['nao_repetir_regras'])
 resumo = ''.join(f'<li><b>{e(r[0])}</b> {e(r[1])}</li>' for r in D['resumo'])
+fmts = ''.join(f'<li class="fm">{thumb(f[0])}<div><span class="rank">{e(f[1])}º</span><b>{e(f[2])}</b><span class="sp0">{e(f[3])}</span><p>{e(f[6])}</p></div><span class="st {f[5]}">{e(f[4])}</span></li>' for f in D.get('formatos', []))
 levas = ''.join(f'<div class="leva {l[3]}"><span class="w">{e(l[0])}</span><b>{e(l[1])}</b><span>{e(l[2])}</span></div>' for l in D['levas'])
 
 page = f'''<!doctype html>
@@ -161,6 +162,8 @@ h3{{font:500 17px/1.3 var(--sans);margin-bottom:4px}}
 .pr .why{{border-top:1px solid var(--line);padding-top:10px}}
 .ready{{display:grid}} .ready .r{{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center;font-size:13px}} .ready .r:last-child{{border:0}}
 .ready b{{display:block;font-size:15px;font-weight:500;color:var(--ink)}} .ready span{{color:var(--muted)}}
+.fms{{list-style:none;padding:0;display:grid;gap:8px}} .fm{{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}} .fm .th{{width:52px}} .fm b{{display:block;font-weight:500;font-size:15.5px;line-height:1.25}} .fm .rank{{font:500 12px var(--display);color:var(--muted)}} .fm .sp0{{font-size:12.5px;color:var(--muted)}} .fm p{{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.4}} .st.bad{{color:var(--bad)}} .st.warn{{color:var(--warn)}}
+@media (max-width:480px){{.fm{{grid-template-columns:44px minmax(0,1fr)}} .fm .th{{width:44px}} .fm .st{{grid-column:2;justify-self:start}}}}
 .st{{border:1px solid currentColor}} .st.wait{{color:var(--warn)}} .st.ok{{color:var(--ok)}} .st.no{{color:var(--muted);border-style:dashed}}
 .nao{{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(30%,7rem),1fr));gap:12px;margin-bottom:14px}}
 .nao .it{{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--muted);line-height:1.35}}
@@ -179,14 +182,12 @@ footer{{padding:24px 0 40px;color:var(--muted);font-size:13px}}
   <p class="lead">{e(D['manchete'])}</p>
   <p class="note">{e(D['nota'])}</p>
 </div></header>
-<nav class="tabs"><div class="wrap"><a href="#resumo">Resumo</a><a href="#anuncios">Anúncios</a><a href="#ganchos">Ganchos</a><a href="#produzir">Produzir</a><a href="#nao">Não repetir</a><a href="#faixas">Como ler</a></div></nav>
+<nav class="tabs"><div class="wrap"><a href="#resumo">Resumo</a><a href="#formatos">Formatos</a><a href="#ganchos">Ganchos</a><a href="#produzir">Produzir</a><a href="#anuncios">Anúncios</a><a href="#nao">Não repetir</a><a href="#faixas">Como ler</a></div></nav>
 <main class="wrap">
 <section id="resumo"><h2>O que o período mostrou</h2><ul class="resumo">{resumo}</ul><div class="levas">{levas}</div></section>
-<section id="anuncios"><h2>Decisão por anúncio</h2><p class="sub">{e(D['anuncios_sub'])}</p><ul class="ads">
-{ads}
-</ul></section>
-<section id="ganchos"><h2>Os melhores ganchos</h2>
-<h3>Ganchos que param o dedo</h3><p class="sub">Gancho = quem viu 3 s ÷ impressões. Abrem a porta; a visita deles compra menos.</p><div class="hooks">{hooks_a}</div><p class="pat"><b>Padrão:</b> {e(D['pat_atencao'])}</p>
+<section id="formatos"><h2>Formatos que estão funcionando</h2><p class="sub">Do que mais vale produzir pro que é pra parar, pela semana.</p><ul class="fms">{fmts}</ul></section>
+<section id="ganchos"><h2>Melhores ganchos e melhores histórias</h2>
+<h3>Quem para o dedo e quem segura até o fim</h3><p class="sub">Gancho = quem viu 3 s ÷ impressões (ótimo ≥ 35%). História (hold) = quem viu até o fim ÷ quem viu 3 s (ótimo ≥ 40%, bom 25–40%).</p><div class="hooks">{hooks_a}</div><p class="pat"><b>Padrão:</b> {e(D['pat_atencao'])}</p>
 <h3>Ganchos que vendem</h3><p class="sub">CTR baixo é parte do mecanismo: só clica quem já quer. São os que mais fecham venda.</p><div class="hooks">{hooks_v}</div><p class="pat"><b>Padrão:</b> {e(D['pat_venda'])}</p>
 </section>
 <section id="produzir"><h2>O que produzir agora</h2><p class="sub">{e(D['produzir_sub'])}</p><div class="prs">
@@ -194,6 +195,9 @@ footer{{padding:24px 0 40px;color:var(--muted);font-size:13px}}
 </div>
 <h3 style="margin-top:22px">Já pronto na pasta</h3><div class="ready">{prontos}</div>
 </section>
+<section id="anuncios"><h2>Decisão por anúncio</h2><p class="sub">{e(D['anuncios_sub'])}</p><ul class="ads">
+{ads}
+</ul></section>
 <section id="nao"><h2>Não repetir</h2><p class="sub">Ângulos e formatos que falharam duas vezes ou ficaram abaixo da média da campanha.</p><div class="nao">{nao}</div><div class="regras">{regras}</div></section>
 <section id="faixas"><h2>Como ler as cores</h2><p class="sub">Verde é ótimo, amarelo é bom e vermelho é ruim. Gancho é quem viu 3 segundos dividido pelas impressões; história é quem viu até o fim (ThruPlay) dividido por quem viu 3 segundos; CTR é clique de saída dividido por impressões. Números de venda ficam no painel interno.</p>
 <div class="faixas"><div><b>Gancho</b><span>ótimo ≥ 35% · bom 25–35% · ruim &lt; 25%</span></div><div><b>História</b><span>ótimo ≥ 40% · bom 25–40% · ruim &lt; 25%</span></div><div><b>CTR de saída</b><span>ótimo ≥ 1,5% · bom 1–1,5% · ruim &lt; 1%</span></div><div><b>CPM</b><span>ótimo ≤ R$ 30 · bom R$ 30–50 · ruim &gt; R$ 50</span></div><div><b>Frequência</b><span>ótimo &lt; 2 · bom 2–3 · ruim &gt; 3 (remarketing até 8)</span></div></div>
