@@ -1,0 +1,209 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive">
+<title>L'Amazonie · Seu relatório da semana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700;800&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F1E6,#0A1C18);--card:light-dark(#FFFFFF,#11302A);--ink:light-dark(#12231F,#F2ECDD);--mut:light-dark(#56655F,#A8B8B1);--line:light-dark(#E4DCCB,#22443C);--g:#0E423A;--gd:#0A302A;--cr:#F2ECDD;--gold:light-dark(#9A7A28,#D7B65E);--goldf:#C9A54A;--soft:light-dark(#E9F0EC,#173A33);--bar:light-dark(#CFDDD6,#2B5248);--on:light-dark(#0E423A,#5FA58F);--onT:light-dark(#0E423A,#7CC3AC)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sora,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Roboto Condensed",Sora,sans-serif;letter-spacing:-.01em}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--g);color:var(--cr);padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:28px}
+.logo{height:22px;display:block;margin-bottom:28px}
+.when{font-size:14px;color:#D9CFB8;margin:0 0 10px}
+.hero h1{font-size:clamp(32px,7vw,50px);line-height:1.04;margin:0 0 12px;font-weight:800;max-width:18ch}
+.hero p.lead{margin:0;font-size:17px;color:#E6DECB;max-width:48ch}
+.hero b{color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
+.kpi{background:var(--gd);border-radius:14px;padding:14px 14px 12px}
+.kpi .l{font-size:13px;color:#C9BFA8}
+.kpi .num{font-size:clamp(26px,6vw,34px);font-weight:700;line-height:1.1;color:#fff;white-space:nowrap}
+.kpi .d{font-size:13px;color:#E3C878;margin-top:2px}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+main{padding-block:8px 40px}
+section{background:var(--card);border-radius:18px;padding:22px 18px;margin-top:14px;border:1px solid var(--line)}
+section h2{font-size:clamp(24px,4.6vw,30px);line-height:1.1;margin:0 0 6px;font-weight:700}
+section .sub{color:var(--mut);margin:0 0 18px;font-size:15px}
+.grid2{display:grid;gap:14px}
+@media(min-width:900px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:14px}.grid2>section{margin-top:0}}
+.days{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end;height:190px;border-bottom:1px solid var(--line);padding-top:24px}
+.col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bar{width:100%;max-width:52px;border-radius:8px 8px 3px 3px;background:var(--on);min-height:3px}
+.bar.z{background:var(--bar)}
+.v{font-size:13px;font-weight:600;white-space:nowrap;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.xl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;color:var(--mut);margin-top:6px}
+.xl b{display:block;color:var(--ink);font-weight:600}
+.dot{display:inline-block;margin-top:6px;background:var(--goldf);color:#1b1503;border-radius:20px;padding:1px 7px;font-size:12px;font-weight:600;white-space:nowrap}
+.note{margin:14px 0 0;font-size:15px;color:var(--mut)}
+.note b{color:var(--ink)}
+.wk{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:4px 12px;align-items:center}
+.wk .lab{font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wk .lab small{display:block;font-size:13px;font-weight:600;color:var(--gold);line-height:1.2}
+.wk .now{font-weight:700}
+.trk{position:relative;height:22px}
+.trk i{position:absolute;left:0;top:3px;bottom:3px;border-radius:0 6px 6px 0;background:var(--bar)}
+.trk.now i{background:var(--on)}
+.trk.best i{background:var(--goldf)}
+.trk::after{content:"";position:absolute;top:-4px;bottom:-4px;left:var(--avg);border-left:2px dashed var(--mut);opacity:.6}
+.wk .val{font-size:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wk .val small{display:block;font-size:13px;color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hours{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;align-items:end;height:120px;border-bottom:1px solid var(--line)}
+.hours .bar{border-radius:3px 3px 1px 1px;background:var(--bar)}
+.hours .hot .bar{background:var(--on)}
+.hl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
+.big{font-family:"Roboto Condensed",sans-serif;font-size:44px;font-weight:800;line-height:1;color:var(--onT)}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.checks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.ck{width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--onT);display:grid;place-items:center;font-weight:700}
+.checks b{display:block}
+.checks span{color:var(--mut);font-size:15px}
+.feat{display:grid;gap:18px}
+@media(min-width:700px){.feat{grid-template-columns:260px minmax(0,1fr);align-items:center}}
+.feat .vid{width:100%;max-width:270px;margin:0 auto}
+.vid{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#0a1714}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;top:10px;left:10px;background:var(--goldf);color:#1b1503;font-size:13px;font-weight:700;border-radius:20px;padding:4px 10px;pointer-events:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px 22px;margin:10px 0 14px}
+.stats div{font-size:14px;color:var(--mut)}
+.stats .num{display:block;font-size:30px;font-weight:700;color:var(--ink);line-height:1.05}
+.dl{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;background:light-dark(var(--g),var(--cr));color:light-dark(var(--cr),var(--g));text-decoration:none;font-weight:600;font-size:15px}
+.dl:active{transform:scale(.98)}
+.dl:focus-visible{outline:3px solid var(--goldf);outline-offset:2px}
+.dl svg{width:18px;height:18px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(72%,240px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.rail>article{scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
+.rail h3{font-size:19px;margin:4px 0 0;line-height:1.15}
+.rail p{margin:0;font-size:14px;color:var(--mut)}
+.rail .dl{width:100%;margin-top:auto}
+.mini{display:flex;gap:14px;font-size:14px;flex-wrap:wrap}
+.mini b{font-family:"Roboto Condensed",sans-serif;font-size:20px}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:16px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:12px;background:var(--g);color:var(--cr);display:grid;place-items:center;font-family:"Roboto Condensed";font-size:22px;font-weight:800}
+.steps b{display:block;font-size:17px;line-height:1.3}
+.steps span{color:var(--mut);font-size:15px}
+.end{background:var(--g);color:var(--cr);border:0;text-align:center;padding:34px 20px}
+.end h2{font-size:clamp(26px,5vw,36px);max-width:22ch;margin:0 auto 10px}
+.end p{color:#E3D9C2;max-width:44ch;margin:0 auto}
+.coupon{display:inline-block;margin-top:18px;border:2px dashed var(--goldf);border-radius:12px;padding:8px 22px;font-family:"Roboto Condensed";font-size:28px;font-weight:800;letter-spacing:.06em;color:#fff;max-width:100%;overflow-wrap:anywhere}
+footer{color:var(--mut);font-size:13px;padding:18px 0 calc(28px + env(safe-area-inset-bottom,0px));line-height:1.5}
+.r{white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){.days .bar{transform-origin:bottom;animation:up .5s ease-out both}@keyframes up{from{transform:scaleY(0)}to{transform:scaleY(1)}}}
+
+.tl{position:relative;height:74px;margin-top:8px}
+.tl .ax{position:absolute;left:0;right:0;top:36px;border-top:2px solid var(--line)}
+.tl .gd{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}
+.tl .win{position:absolute;top:35px;height:4px;background:var(--on);border-radius:2px}
+.tl .p{position:absolute;top:12px;width:12px;height:12px;margin-left:-6px;transform:rotate(45deg);background:var(--goldf);border-radius:2px}
+.tl .p.r{background:#E07A3F}
+.tl .o{position:absolute;top:46px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--on)}
+.tl .o.x{background:transparent;border:2.5px solid #C2552D}
+.tld{display:grid;gap:0;text-align:center;font-size:13px;color:var(--mut)}
+.tld b{display:block;color:var(--ink);font-weight:600}
+.tld span{display:block;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tle{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-top:10px}
+.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.alert{background:light-dark(#FFF1E6,#3A2415);border:1px solid light-dark(#F0C9A8,#6B4326);border-radius:14px;padding:14px 16px;margin-top:14px}
+.alert b{display:block;margin-bottom:2px}
+.alert span{font-size:15px;color:var(--mut)}
+.mom{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.mom:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.mh{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.mh b{font-size:17px}
+.mh .m{font:700 24px "Roboto Condensed",sans-serif;color:var(--gold);white-space:nowrap}
+.mh small{display:block;font-size:13px;color:var(--mut)}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:128px;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 0 4px}
+.it{scroll-snap-align:start;display:flex;flex-direction:column;gap:4px}
+.it .vid{border-radius:12px}
+.it .vid img{width:100%;height:100%;object-fit:cover;display:block}
+.ty{position:absolute;top:6px;left:6px;background:rgba(10,23,20,.78);color:#F2ECDD;font-size:11px;font-weight:600;border-radius:20px;padding:2px 7px;pointer-events:none}
+.it small{font-size:12px;color:var(--mut)}
+.it .dl{min-height:36px;font-size:12px;padding:0 8px;border-radius:9px}
+</style></head><body>
+<header class="hero"><div class="wrap" id="hero"></div></header>
+<main class="wrap" id="main"></main>
+<script type="application/json" id="data">{"c": {"u": "emilly__aliciaa", "slug": "emilly-aliciaa-ftvebbev", "mode": "full", "first": "Emilly", "cupom": "EMILLY", "fem": true, "per": {"ped": 6, "rec": 1521.43, "com": 152.12, "itens3": 4}, "prev": {"ped": 5, "rec": 827.15}, "avg": {"rec": 248.19, "ped": 1.3, "com": 24.81, "tk": 186.14, "weeks": 12}, "days": [{"d": "2026-12-07", "ped": 0, "rec": 0, "reels": 0, "stories": 2}, {"d": "2026-12-08", "ped": 1, "rec": 218.24, "reels": 0, "stories": 2}, {"d": "2026-12-09", "ped": 1, "rec": 173.27, "reels": 0, "stories": 3}, {"d": "2026-12-10", "ped": 1, "rec": 219.12, "reels": 0, "stories": 2}, {"d": "2026-12-11", "ped": 0, "rec": 0, "reels": 0, "stories": 0}, {"d": "2026-12-12", "ped": 3, "rec": 910.8, "reels": 0, "stories": 0}, {"d": "2026-12-13", "ped": 0, "rec": 0, "reels": 0, "stories": 0}, {"d": "2026-12-14", "ped": 0, "rec": 0, "reels": 0, "stories": 0}], "weeks": [{"s": "2026-09-14", "e": "2026-09-20", "ped": 0, "rec": 0}, {"s": "2026-09-21", "e": "2026-09-27", "ped": 0, "rec": 0}, {"s": "2026-09-28", "e": "2026-10-04", "ped": 0, "rec": 0}, {"s": "2026-10-05", "e": "2026-10-11", "ped": 1, "rec": 135.72}, {"s": "2026-10-12", "e": "2026-10-18", "ped": 0, "rec": 0}, {"s": "2026-10-19", "e": "2026-10-25", "ped": 3, "rec": 660.59}, {"s": "2026-10-26", "e": "2026-11-01", "ped": 0, "rec": 0}, {"s": "2026-11-02", "e": "2026-11-08", "ped": 3, "rec": 643.34}, {"s": "2026-11-09", "e": "2026-11-15", "ped": 1, "rec": 139.92}, {"s": "2026-11-16", "e": "2026-11-22", "ped": 1, "rec": 212.55}, {"s": "2026-11-23", "e": "2026-11-29", "ped": 2, "rec": 359.04}, {"s": "2026-11-30", "e": "2026-12-06", "ped": 5, "rec": 827.15}, {"s": "2026-12-07", "e": "2026-12-14", "ped": 6, "rec": 1521.43, "now": true}], "posts": {"reels": 0, "stories": 9}, "week_vid": {"id": "18196356841425410", "kind": "story", "t": "2026-12-10T21:03:06-03:00", "ped": 2, "rec": 692.56, "views": 0, "url": ""}, "champs": [{"id": "18196356841425410", "kind": "story", "t": "2026-12-10T21:03:06-03:00", "ped": 2, "rec": 692.56, "views": 0, "url": ""}, {"id": "18111130889627960", "kind": "story", "t": "2026-12-05T17:39:53-03:00", "ped": 3, "rec": 566.63, "views": 0, "url": ""}, {"id": "17973432735181126", "kind": "story", "t": "2026-11-07T11:05:49-03:00", "ped": 2, "rec": 430.79, "views": 0, "url": ""}], "hours": [0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 3, 0, 1, 3, 1, 2, 1, 2, 0, 0, 0, 3, 1, 0], "n_orders": 22, "ppv": 0.2, "n_videos": 113, "ppv_nov": 0.2, "n_nov": 91, "total_ped": 22}, "week": {"orders": [["2026-12-08T08:37:43-03:00", 218.24], ["2026-12-09T07:50:24-03:00", 173.27], ["2026-12-10T22:18:36-03:00", 219.12], ["2026-12-12T15:03:39-03:00", 473.44], ["2026-12-12T21:03:57-03:00", 218.24], ["2026-12-12T21:37:17-03:00", 219.12]], "posts": [{"id": "18136977253781424", "kind": "story", "t": "2026-12-07T21:41:18-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/18136977253781424.mp4", "views": 0, "media": "video"}, {"id": "17958834006039502", "kind": "story", "t": "2026-12-07T21:43:28-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/17958834006039502.mp4", "views": 0, "media": "video"}, {"id": "18013935590776714", "kind": "story", "t": "2026-12-08T09:41:30-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/18013935590776714.mp4", "views": 0, "media": "video"}, {"id": "17885151261631971", "kind": "story", "t": "2026-12-08T09:42:52-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/17885151261631971.mp4", "views": 0, "media": "video"}, {"id": "18128857439294273", "kind": "story", "t": "2026-12-09T22:27:08-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/18128857439294273.mp4", "views": 0, "media": "video"}, {"id": "18131935480914138", "kind": "story", "t": "2026-12-09T22:28:17-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/18131935480914138.mp4", "views": 0, "media": "video"}, {"id": "17901120657415248", "kind": "story", "t": "2026-12-09T22:30:01-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/17901120657415248.mp4", "views": 0, "media": "video"}, {"id": "17980419564172748", "kind": "story", "t": "2026-12-10T21:01:38-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/17980419564172748.mp4", "views": 0, "media": "video"}, {"id": "18196356841425410", "kind": "story", "t": "2026-12-10T21:03:06-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/18196356841425410.mp4", "views": 0, "media": "video"}], "best": {"rec": 1129.92, "ped": 4, "t0": "2026-12-10T22:18:36-03:00", "t1": "2026-12-12T21:37:17-03:00", "orders": [["2026-12-10T22:18:36-03:00", 219.12], ["2026-12-12T15:03:39-03:00", 473.44], ["2026-12-12T21:03:57-03:00", 218.24], ["2026-12-12T21:37:17-03:00", 219.12]], "posts": [{"id": "18128857439294273", "kind": "story", "t": "2026-12-09T22:27:08-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/18128857439294273.mp4", "views": 0, "media": "video"}, {"id": "18131935480914138", "kind": "story", "t": "2026-12-09T22:28:17-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/18131935480914138.mp4", "views": 0, "media": "video"}, {"id": "17901120657415248", "kind": "story", "t": "2026-12-09T22:30:01-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/17901120657415248.mp4", "views": 0, "media": "video"}, {"id": "17980419564172748", "kind": "story", "t": "2026-12-10T21:01:38-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/17980419564172748.mp4", "views": 0, "media": "video"}, {"id": "18196356841425410", "kind": "story", "t": "2026-12-10T21:03:06-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/18196356841425410.mp4", "views": 0, "media": "video"}]}, "orph": [["2026-12-12T21:03:57-03:00", 218.24], ["2026-12-12T21:37:17-03:00", 219.12]]}, "tops": [{"rec": 1129.92, "ped": 4, "t0": "2026-12-10T22:18:36-03:00", "t1": "2026-12-12T21:37:17-03:00", "orders": [["2026-12-10T22:18:36-03:00", 219.12], ["2026-12-12T15:03:39-03:00", 473.44], ["2026-12-12T21:03:57-03:00", 218.24], ["2026-12-12T21:37:17-03:00", 219.12]], "posts": [{"id": "18128857439294273", "kind": "story", "t": "2026-12-09T22:27:08-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/18128857439294273.mp4", "views": 0, "media": "video"}, {"id": "18131935480914138", "kind": "story", "t": "2026-12-09T22:28:17-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/18131935480914138.mp4", "views": 0, "media": "video"}, {"id": "17901120657415248", "kind": "story", "t": "2026-12-09T22:30:01-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/17901120657415248.mp4", "views": 0, "media": "video"}, {"id": "17980419564172748", "kind": "story", "t": "2026-12-10T21:01:38-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/17980419564172748.mp4", "views": 0, "media": "video"}, {"id": "18196356841425410", "kind": "story", "t": "2026-12-10T21:03:06-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/18196356841425410.mp4", "views": 0, "media": "video"}]}, {"rec": 784.87, "ped": 4, "t0": "2026-12-06T09:45:47-03:00", "t1": "2026-12-08T08:37:43-03:00", "orders": [["2026-12-06T09:45:47-03:00", 139.92], ["2026-12-06T10:24:14-03:00", 139.92], ["2026-12-06T14:20:06-03:00", 286.79], ["2026-12-08T08:37:43-03:00", 218.24]], "posts": [{"id": "18116712415896185", "kind": "story", "t": "2026-12-05T10:57:40-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/18116712415896185.mp4", "views": 0, "media": "video"}, {"id": "18078626954772604", "kind": "story", "t": "2026-12-05T10:58:33-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/18078626954772604.mp4", "views": 0, "media": "video"}, {"id": "18082578752429905", "kind": "story", "t": "2026-12-05T17:32:56-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/18082578752429905.mp4", "views": 0, "media": "video"}, {"id": "18361398457174422", "kind": "story", "t": "2026-12-05T17:35:55-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/18361398457174422.mp4", "views": 0, "media": "video"}, {"id": "17875423290648933", "kind": "story", "t": "2026-12-05T17:38:24-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/17875423290648933.mp4", "views": 0, "media": "video"}, {"id": "18111130889627960", "kind": "story", "t": "2026-12-05T17:39:53-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/18111130889627960.mp4", "views": 0, "media": "video"}, {"id": "17996412156096122", "kind": "story", "t": "2026-12-06T21:29:16-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/17996412156096122.mp4", "views": 0, "media": "video"}, {"id": "18138801220759827", "kind": "story", "t": "2026-12-06T21:30:47-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/18138801220759827.mp4", "views": 0, "media": "video"}, {"id": "18136977253781424", "kind": "story", "t": "2026-12-07T21:41:18-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/18136977253781424.mp4", "views": 0, "media": "video"}, {"id": "17958834006039502", "kind": "story", "t": "2026-12-07T21:43:28-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/17958834006039502.mp4", "views": 0, "media": "video"}]}, {"rec": 660.59, "ped": 3, "t0": "2026-10-21T13:20:09-03:00", "t1": "2026-10-23T10:28:47-03:00", "orders": [["2026-10-21T13:20:09-03:00", 280.83], ["2026-10-22T17:53:40-03:00", 211.69], ["2026-10-23T10:28:47-03:00", 168.07]], "posts": [{"id": "18122501708515085", "kind": "story", "t": "2026-10-21T05:34:37-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/18122501708515085.mp4", "views": 0, "media": "video"}, {"id": "18114956168177618", "kind": "story", "t": "2026-10-21T05:35:42-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/18114956168177618.mp4", "views": 0, "media": "video"}, {"id": "18644510083000987", "kind": "story", "t": "2026-10-22T11:39:15-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/18644510083000987.mp4", "views": 0, "media": "video"}, {"id": "18153155158535678", "kind": "story", "t": "2026-10-22T11:42:59-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/5a78820a-c66d-4353-b2a1-4deea37ffd84/18153155158535678.mp4", "views": 0, "media": "video"}]}], "comm": {"hours": [24, 13, 9, 4, 4, 6, 29, 62, 69, 104, 108, 92, 80, 92, 81, 65, 58, 68, 49, 55, 68, 81, 79, 56]}}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const C=D.c,Wk=D.week,Tops=D.tops;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=(v,c)=>'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:c?2:0,maximumFractionDigits:c?2:0});
+const DW=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const dt=s=>{const [y,m,d]=s.slice(0,10).split('-').map(Number);return new Date(Date.UTC(y,m-1,d))};
+const dm=s=>{const x=dt(s);return x.getUTCDate()+'/'+String(x.getUTCMonth()+1).padStart(2,'0')};
+const dwl=s=>DW[dt(s).getUTCDay()].toLowerCase();
+const hm=s=>String(+s.slice(11,13))+'h'+s.slice(14,16);
+const ms=s=>Date.parse(s);
+const pl=(n,a,b)=>n===1?a:b;
+const pct=(a,b)=>b>0?Math.round((a-b)/b*100):null;
+const VI='../v/';
+const kl=p=>p.kind==='reel'?'Reels':(p.media==='photo'?'Story foto':'Story');
+const media=p=>p.media==='video'?`<video src="${VI}${esc(p.id)}.mp4" poster="${VI}${esc(p.id)}.jpg" preload="none" controls playsinline></video>`:p.media==='photo'?`<img src="${VI}${esc(p.id)}.jpg" alt="Story em foto" loading="lazy">`:'';
+const item=p=>`<div class="it"><div class="vid">${media(p)}<span class="ty">${kl(p)}</span></div><small>${dwl(p.t)}, ${dm(p.t)} · ${hm(p.t)}</small>${p.media!=='none'?`<a class="dl" href="${VI}${esc(p.id)}.${p.media==='photo'?'jpg':'mp4'}" download="${esc(C.first.toLowerCase())}-${p.kind}-${p.t.slice(0,10)}-${p.t.slice(11,13)}h${p.t.slice(14,16)}.${p.media==='photo'?'jpg':'mp4'}">Baixar</a>`:''}</div>`;
+const legend=(x)=>`<div class="lg"><span><i style="background:var(--goldf);transform:rotate(45deg)"></i>Story</span><span><i style="background:#E07A3F;transform:rotate(45deg)"></i>Reels</span><span><i style="background:var(--on);border-radius:50%"></i>Pedido</span>${x?'<span><i style="border:2.5px solid #C2552D;border-radius:50%"></i>Pedido sem post nas 48 h antes</span>':''}</div>`;
+const moment=(w,title)=>{const a=ms(w.t0)-24*3600e3,b=Math.max(ms(w.t1),ms(w.t0)+6*3600e3),sp=b-a,x=t=>Math.min(100,Math.max(0,(ms(t)-a)/sp*100));
+ const z=new Date(a-3*3600e3).toISOString();
+ return `<div class="mom"><div class="mh"><div><b>${title}</b><small>${dwl(w.t0)}, ${dm(w.t0)}, ${hm(w.t0)} até ${dwl(w.t1)}, ${dm(w.t1)}, ${hm(w.t1)}</small></div><div class="m">${brl(w.rec)}<small>${w.ped} ${pl(w.ped,'pedido','pedidos')} · ${w.posts.length} ${pl(w.posts.length,'post','posts')}</small></div></div>
+ <div class="tl"><div class="ax"></div><div class="win" style="left:${x(w.t0)}%;width:${Math.max(1,x(w.t1)-x(w.t0))}%"></div>${w.posts.map(p=>`<span class="p ${p.kind==='reel'?'r':''}" style="left:${x(p.t)}%" title="${kl(p)} ${hm(p.t)}"></span>`).join('')}${w.orders.map(o=>`<span class="o" style="left:${x(o[0])}%" title="${hm(o[0])} ${brl(o[1])}"></span>`).join('')}</div>
+ <div class="tle"><span>${dm(z)}, ${hm(z)}</span><span>${dm(w.t1)}, ${hm(w.t1)}</span></div>
+ ${w.posts.length?`<div class="strip">${w.posts.map(item).join('')}</div>`:`<p class="note">Nenhum post marcando a L'Amazonie apareceu nesse período.</p>`}</div>`};
+const per=C.per,avg=C.avg,cup=C.cupom;
+const up=pct(per.rec,avg.rec),tk=per.ped?per.rec/per.ped:0;
+const k=(l,n,d)=>`<div class="kpi"><div class="l">${l}</div><div class="num">${n}</div><div class="d">${d}</div></div>`;
+document.getElementById('hero').innerHTML=`<img class="logo" src="/semana/brand/logo-creme.png" alt="L'Amazonie"><p class="when">Seu relatório da semana · ${dm(C.days[0].d)} a ${dm(C.days[7].d)}</p><h1>${esc(C.first)}, ${per.ped} ${pl(per.ped,'pedido','pedidos')} e ${brl(per.rec)} em vendas.</h1><p class="lead">${up!==null&&up>=0?`Sua semana ficou <b>${up>=100?(per.rec/avg.rec).toLocaleString('pt-BR',{maximumFractionDigits:1})+' vezes a sua média':up+'% acima da sua média'}</b>.`:`Sua média é ${brl(avg.rec)} por semana.`} Abaixo: quando você postou, quando a venda veio e o que repetir na próxima semana.</p><div class="kpis">
+ ${k('Vendas com seu cupom',brl(per.rec),'período anterior: '+brl(C.prev.rec))}
+ ${k('Pedidos',per.ped,'sua média: '+String(avg.ped).replace('.',',')+' por semana')}
+ ${k('Sua comissão',brl(per.com,true),'sua média: '+brl(avg.com))}
+ ${k('Valor médio do pedido',brl(tk),'seu normal: '+brl(avg.tk))}</div>`;
+// linha do tempo da semana
+const A=ms(C.days[0].d+'T00:00:00-03:00'),B=ms(C.days[7].d+'T23:59:59-03:00'),X=t=>(ms(t)-A)/(B-A)*100;
+const orph=new Set(Wk.orph.map(o=>o[0]));
+const bw=Wk.best;
+let html=`<section><h2>Sua semana na linha do tempo</h2><p class="sub">Em cima, cada post seu. Embaixo, cada pedido com o cupom ${esc(cup)}, na hora em que aconteceu</p>
+ <div class="tl"><div class="ax"></div>${C.days.map((d,i)=>i?`<div class="gd" style="left:${i/8*100}%"></div>`:'').join('')}${bw?`<div class="win" style="left:${X(bw.t0)}%;width:${Math.max(1,X(bw.t1)-X(bw.t0))}%"></div>`:''}${Wk.posts.map(p=>`<span class="p ${p.kind==='reel'?'r':''}" style="left:${X(p.t)}%" title="${kl(p)} ${hm(p.t)}"></span>`).join('')}${Wk.orders.map(o=>`<span class="o ${orph.has(o[0])?'x':''}" style="left:${X(o[0])}%" title="${hm(o[0])} ${brl(o[1])}"></span>`).join('')}</div>
+ <div class="tld" style="grid-template-columns:repeat(8,minmax(0,1fr))">${C.days.map(d=>`<div><b>${DW[dt(d.d).getUTCDay()]}</b>${dm(d.d)}<span>${d.rec?Math.round(d.rec).toLocaleString('pt-BR'):'·'}</span></div>`).join('')}</div>
+ ${legend(orph.size>0)}
+ <p class="note">O número embaixo de cada dia é o valor vendido, em reais.${bw?' A faixa verde na linha marca as suas melhores 48 horas da semana.':''}</p></section>`;
+if(Wk.orph.length){const v=Wk.orph.reduce((a,o)=>a+o[1],0),days=[...new Set(Wk.orph.map(o=>dwl(o[0])+', '+dm(o[0])))];
+ html+=`<div class="alert"><b>${Wk.orph.length} ${pl(Wk.orph.length,'pedido veio','pedidos vieram')} sem nenhum post seu nas 48 horas antes</b><span>${pl(Wk.orph.length,'Foi','Foram')} ${brl(v)} em ${days.join(' e ')}. Se você postou nesses dias, marque @lamazonieskincare: é assim que o post entra no seu relatório. Se não postou, é sinal de que seus posts antigos continuam vendendo.</span></div>`}
+if(bw)html+=`<section><h2>Seu melhor momento da semana</h2><p class="sub">As 48 horas em que você mais vendeu e tudo o que você postou ali, desde um dia antes da primeira venda</p>${moment(bw,'Melhores 48 horas')}</section>`;
+// historico + acertos
+const W=[...C.weeks].reverse(),wmax=Math.max(...W.map(w=>w.rec),1),hist=C.weeks.filter(w=>!w.now);
+const best=hist.length?hist.reduce((a,b)=>b.rec>a.rec?b:a):null,bestId=best&&best.rec>0?best.s:null;
+const wl=w=>{const s=dt(w.s),e=dt(w.e);return s.getUTCMonth()===e.getUTCMonth()?`${s.getUTCDate()} a ${dm(w.e)}`:`${dm(w.s)} a ${dm(w.e)}`};
+const posts=Wk.posts.length,pdays=new Set(Wk.posts.map(p=>p.t.slice(0,10))).size,sd=C.days.filter(d=>d.ped>0).length;
+const checks=[];
+if(up!==null&&up>=0)checks.push(['Ficou acima da sua média',`${brl(per.rec)} no período, contra ${brl(avg.rec)} na sua semana média.`]);
+if(posts)checks.push([`Postou em ${pdays} ${pl(pdays,'dia','dias')}`,`Foram ${posts} ${pl(posts,'post','posts')} marcando a L'Amazonie. Quem aparece vende.`]);
+if(sd>=2)checks.push(['Vendeu em vários dias',`Teve pedido em ${sd} dias diferentes, não só num pico.`]);
+if(per.itens3>0)checks.push(['Suas clientes levaram combos',`${per.itens3} ${pl(per.itens3,'pedido teve','pedidos tiveram')} 3 itens ou mais.`]);
+html+=`<div class="grid2"><section><h2>Sua semana no seu histórico</h2><p class="sub">Vendas com o seu cupom em cada semana, de segunda a domingo. A mais recente em cima</p>
+ <div class="wk" style="--avg:${avg.rec/wmax*100}%">${W.map(w=>{const cl=w.now?'now':(w.s===bestId?'best':'');return `<div class="lab ${cl}">${wl(w)}${w.now?'<small>esta semana</small>':w.s===bestId?'<small>sua melhor</small>':''}</div><div class="trk ${cl}"><i style="width:${w.rec/wmax*100}%"></i></div><div class="val ${cl}">${brl(w.rec)}<small>${w.ped} ${pl(w.ped,'pedido','pedidos')}</small></div>`}).join('')}</div>
+ <div class="legend"><span><i style="background:var(--on)"></i>Esta semana</span>${bestId?'<span><i style="background:var(--goldf)"></i>Sua melhor semana</span>':''}<span><i style="border-left:2px dashed var(--mut);width:2px;height:14px;border-radius:0"></i>Sua média: ${brl(avg.rec)} por semana</span></div></section>
+ <section><h2>O que você fez certo</h2><p class="sub">Continue fazendo</p><ul class="checks">${checks.slice(0,4).map(c=>`<li><div class="ck" aria-hidden="true">✓</div><div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div></li>`).join('')}</ul></section></div>`;
+const tops=Tops.filter(w=>w.ped>0);
+if(tops.length)html+=`<section><h2>Seus ${tops.length>1?tops.length+' melhores momentos':'melhor momento'} desde setembro</h2><p class="sub">As 48 horas em que você mais vendeu até hoje, e o que estava no ar em cada uma. Assista de novo: é o que funciona para você</p>${tops.map((w,i)=>bw&&w.t0===bw.t0?`<div class="mom"><div class="mh"><div><b>${i+1}º melhor momento</b><small>${dwl(w.t0)}, ${dm(w.t0)} até ${dwl(w.t1)}, ${dm(w.t1)}</small></div><div class="m">${brl(w.rec)}<small>${w.ped} ${pl(w.ped,'pedido','pedidos')} · ${w.posts.length} ${pl(w.posts.length,'post','posts')}</small></div></div><p class="note"><b>É o desta semana</b>, mostrado acima. Você acabou de bater o seu recorde.</p></div>`:moment(w,`${i+1}º melhor momento`)).join('')}</section>`;
+// horario
+const peak=arr=>{const tot=arr.reduce((a,b)=>a+b,0);if(!tot)return null;let b=0,bi=9;for(let i=0;i<=18;i++){const s=arr.slice(i,i+6).reduce((a,b)=>a+b,0);if(s>b){b=s;bi=i}}return{from:bi,to:bi+6,share:Math.round(b/tot*100)}};
+const own=C.n_orders>=8,HR=own?C.hours:D.comm.hours,pk=peak(HR),mx=Math.max(...HR);
+if(pk)html+=`<section><h2>${own?'Quando suas seguidoras compram':'Quando as clientes mais compram'}</h2><p class="sub">${own?'Pedidos com o seu cupom por hora do dia, desde setembro':'Pedidos com cupom de creators por hora do dia, na comunidade toda'}</p><div class="hours">${HR.map((n,h)=>`<div class="col ${h>=pk.from&&h<pk.to?'hot':''}"><div class="bar" style="height:${n?n/mx*100:2}%"></div></div>`).join('')}</div><div class="hl"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>23h</span></div><p class="note"><span class="big">${pk.share}%</span><br>das compras acontecem <b>entre ${pk.from}h e ${pk.to}h</b>.</p></section>`;
+// plano
+const ref=tops[0]||bw,steps=[];
+if(ref&&ref.posts.length){const hs=ref.posts.map(p=>+p.t.slice(11,13)),h0=Math.min(...hs),h1=Math.max(...hs)+1,nd=new Set(ref.posts.map(p=>p.t.slice(0,10))).size;
+ steps.push(['Repita a sequência do seu melhor momento',`Entre ${dm(ref.t0)} e ${dm(ref.t1)} você postou ${ref.posts.length} ${pl(ref.posts.length,'story','posts')} em ${nd} ${pl(nd,'dia','dias')}, entre ${h0}h e ${h1}h, e vieram ${ref.ped} ${pl(ref.ped,'pedido','pedidos')}. Assista de novo e faça uma sequência parecida.`])}
+else steps.push(['Poste uma sequência de stories com a L\'Amazonie','Na comunidade, 12 das 15 melhores 48 horas de vendas tinham stories no ar.']);
+steps.push(['Poste em sequência, não um story solto','Os melhores momentos têm vários stories seguidos: produto na mão, aplicação, cupom. Um só some rápido.']);
+if(pk)steps.push(['Lembre do cupom na hora em que elas compram',`${pk.share}% das compras acontecem entre ${pk.from}h e ${pk.to}h. Um story curto com o cupom ${cup} nessa faixa ajuda.`]);
+steps.push(['Cupom na tela e @lamazonieskincare marcado','Cupom escrito fica fácil de copiar. E a marcação é como a gente acha o seu post para este relatório.']);
+html+=`<section><h2>Para a próxima semana</h2><p class="sub">Quatro passos, do mais importante para o menos</p><ol class="steps">${steps.map(s=>`<li><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></li>`).join('')}</ol></section>
+ <section class="end"><h2>${up!==null&&up>=0?`Semana boa, ${esc(C.first)}. Bora repetir.`:`Cada sequência sua é uma chance de venda, ${esc(C.first)}.`}</h2><p>Desde setembro foram ${C.total_ped} ${pl(C.total_ped,'pedido','pedidos')} com o seu cupom. Seu cupom:</p><div class="coupon">${esc(cup)}</div></section>
+ <footer>Dados: Inbazz (vendas com o cupom ${esc(cup)} e publicações marcando a L'Amazonie). Período de segunda 7/12 a segunda 14/12/2026 (esta edição tem 8 dias), comparado com os 8 dias anteriores. "Melhor momento" é o período de 48 horas com mais valor vendido; os posts mostrados vão de 24 horas antes da primeira venda até a última. A venda é registrada pelo cupom, não pelo post: o relatório mostra o que estava no ar quando ela aconteceu. Relatório feito pela L'Amazonie só para você.</footer>`;
+document.getElementById('main').innerHTML=html;
+document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true);
+}
+</script></body></html>
