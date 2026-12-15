@@ -92,109 +92,125 @@ section .sub{color:var(--mut);margin:0 0 18px;font-size:15px}
 footer{color:var(--mut);font-size:13px;padding:18px 0 calc(28px + env(safe-area-inset-bottom,0px));line-height:1.5}
 .r{white-space:nowrap}
 @media(prefers-reduced-motion:no-preference){.days .bar{transform-origin:bottom;animation:up .5s ease-out both}@keyframes up{from{transform:scaleY(0)}to{transform:scaleY(1)}}}
+
+.tl{position:relative;height:74px;margin-top:8px}
+.tl .ax{position:absolute;left:0;right:0;top:36px;border-top:2px solid var(--line)}
+.tl .gd{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}
+.tl .win{position:absolute;top:35px;height:4px;background:var(--on);border-radius:2px}
+.tl .p{position:absolute;top:12px;width:12px;height:12px;margin-left:-6px;transform:rotate(45deg);background:var(--goldf);border-radius:2px}
+.tl .p.r{background:#E07A3F}
+.tl .o{position:absolute;top:46px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--on)}
+.tl .o.x{background:transparent;border:2.5px solid #C2552D}
+.tld{display:grid;gap:0;text-align:center;font-size:13px;color:var(--mut)}
+.tld b{display:block;color:var(--ink);font-weight:600}
+.tld span{display:block;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tle{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-top:10px}
+.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.alert{background:light-dark(#FFF1E6,#3A2415);border:1px solid light-dark(#F0C9A8,#6B4326);border-radius:14px;padding:14px 16px;margin-top:14px}
+.alert b{display:block;margin-bottom:2px}
+.alert span{font-size:15px;color:var(--mut)}
+.mom{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.mom:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.mh{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.mh b{font-size:17px}
+.mh .m{font:700 24px "Roboto Condensed",sans-serif;color:var(--gold);white-space:nowrap}
+.mh small{display:block;font-size:13px;color:var(--mut)}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:128px;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 0 4px}
+.it{scroll-snap-align:start;display:flex;flex-direction:column;gap:4px}
+.it .vid{border-radius:12px}
+.it .vid img{width:100%;height:100%;object-fit:cover;display:block}
+.ty{position:absolute;top:6px;left:6px;background:rgba(10,23,20,.78);color:#F2ECDD;font-size:11px;font-weight:600;border-radius:20px;padding:2px 7px;pointer-events:none}
+.it small{font-size:12px;color:var(--mut)}
+.it .dl{min-height:36px;font-size:12px;padding:0 8px;border-radius:9px}
 </style></head><body>
 <header class="hero"><div class="wrap" id="hero"></div></header>
 <main class="wrap" id="main"></main>
-<script type="application/json" id="data">{"c": {"u": "sthefanymoura", "slug": "sthefanymoura-fuhtqw5u", "mode": "full", "first": "Sthefany", "cupom": "STHEFANY", "fem": true, "per": {"ped": 1, "rec": 289.52, "com": 28.95, "itens3": 1}, "prev": {"ped": 0, "rec": 0}, "avg": {"rec": 115.57, "ped": 0.5, "com": 11.56, "tk": 214.63, "weeks": 13}, "days": [{"d": "2026-12-07", "ped": 0, "rec": 0, "reels": 0, "stories": 1}, {"d": "2026-12-08", "ped": 1, "rec": 289.52, "reels": 0, "stories": 0}, {"d": "2026-12-09", "ped": 0, "rec": 0, "reels": 0, "stories": 0}, {"d": "2026-12-10", "ped": 0, "rec": 0, "reels": 0, "stories": 0}, {"d": "2026-12-11", "ped": 0, "rec": 0, "reels": 0, "stories": 0}, {"d": "2026-12-12", "ped": 0, "rec": 0, "reels": 0, "stories": 0}, {"d": "2026-12-13", "ped": 0, "rec": 0, "reels": 0, "stories": 0}, {"d": "2026-12-14", "ped": 0, "rec": 0, "reels": 0, "stories": 0}], "weeks": [{"s": "2026-09-07", "e": "2026-09-13", "ped": 0, "rec": 0}, {"s": "2026-09-14", "e": "2026-09-20", "ped": 2, "rec": 275.64}, {"s": "2026-09-21", "e": "2026-09-27", "ped": 0, "rec": 0}, {"s": "2026-09-28", "e": "2026-10-04", "ped": 1, "rec": 135.72}, {"s": "2026-10-05", "e": "2026-10-11", "ped": 0, "rec": 0}, {"s": "2026-10-12", "e": "2026-10-18", "ped": 0, "rec": 0}, {"s": "2026-10-19", "e": "2026-10-25", "ped": 1, "rec": 135.72}, {"s": "2026-10-26", "e": "2026-11-01", "ped": 0, "rec": 0}, {"s": "2026-11-02", "e": "2026-11-08", "ped": 0, "rec": 0}, {"s": "2026-11-09", "e": "2026-11-15", "ped": 3, "rec": 955.36}, {"s": "2026-11-16", "e": "2026-11-22", "ped": 0, "rec": 0}, {"s": "2026-11-23", "e": "2026-11-29", "ped": 0, "rec": 0}, {"s": "2026-11-30", "e": "2026-12-06", "ped": 0, "rec": 0}, {"s": "2026-12-07", "e": "2026-12-14", "ped": 1, "rec": 289.52, "now": true}], "posts": {"reels": 0, "stories": 1}, "week_vid": {"id": "17923992057533476", "kind": "story", "t": "2026-12-07T13:26:10-03:00", "ped": 1, "rec": 289.52, "views": 0, "url": ""}, "champs": [{"id": "17923992057533476", "kind": "story", "t": "2026-12-07T13:26:10-03:00", "ped": 1, "rec": 289.52, "views": 0, "url": ""}], "hours": [0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0], "n_orders": 8, "ppv": 0.5, "n_videos": 2, "ppv_nov": 0.5, "n_nov": 2, "total_ped": 8}, "comm": {"hours": [24, 13, 9, 4, 4, 6, 29, 62, 69, 104, 108, 92, 80, 92, 81, 65, 58, 68, 49, 55, 68, 81, 79, 56], "peak": 41, "ppp": 0.38, "top": [{"id": "18122181548069683", "kind": "story", "t": "2026-11-08T17:14:14-03:00", "ped": 8, "rec": 2217.1, "views": 0, "url": ""}, {"id": "18334271653275092", "kind": "story", "t": "2026-09-14T22:08:07-03:00", "ped": 10, "rec": 1867.33, "views": 0, "url": ""}, {"id": "17996409654038491", "kind": "story", "t": "2026-09-24T07:46:54-03:00", "ped": 8, "rec": 1584.88, "views": 0, "url": ""}, {"id": "18132523022511488", "kind": "story", "t": "2026-11-30T17:04:18-03:00", "ped": 7, "rec": 1571.43, "views": 315, "url": ""}, {"id": "18144498745614866", "kind": "story", "t": "2026-11-11T15:31:14-03:00", "ped": 5, "rec": 1400.47, "views": 0, "url": ""}], "n_orders": 1356}}</script>
+<script type="application/json" id="data">{"c": {"u": "sthefanymoura", "slug": "sthefanymoura-fuhtqw5u", "mode": "full", "first": "Sthefany", "cupom": "STHEFANY", "fem": true, "per": {"ped": 1, "rec": 289.52, "com": 28.95, "itens3": 1}, "prev": {"ped": 0, "rec": 0}, "avg": {"rec": 115.57, "ped": 0.5, "com": 11.56, "tk": 214.63, "weeks": 13}, "days": [{"d": "2026-12-07", "ped": 0, "rec": 0, "reels": 0, "stories": 1}, {"d": "2026-12-08", "ped": 1, "rec": 289.52, "reels": 0, "stories": 0}, {"d": "2026-12-09", "ped": 0, "rec": 0, "reels": 0, "stories": 0}, {"d": "2026-12-10", "ped": 0, "rec": 0, "reels": 0, "stories": 0}, {"d": "2026-12-11", "ped": 0, "rec": 0, "reels": 0, "stories": 0}, {"d": "2026-12-12", "ped": 0, "rec": 0, "reels": 0, "stories": 0}, {"d": "2026-12-13", "ped": 0, "rec": 0, "reels": 0, "stories": 0}, {"d": "2026-12-14", "ped": 0, "rec": 0, "reels": 0, "stories": 0}], "weeks": [{"s": "2026-09-07", "e": "2026-09-13", "ped": 0, "rec": 0}, {"s": "2026-09-14", "e": "2026-09-20", "ped": 2, "rec": 275.64}, {"s": "2026-09-21", "e": "2026-09-27", "ped": 0, "rec": 0}, {"s": "2026-09-28", "e": "2026-10-04", "ped": 1, "rec": 135.72}, {"s": "2026-10-05", "e": "2026-10-11", "ped": 0, "rec": 0}, {"s": "2026-10-12", "e": "2026-10-18", "ped": 0, "rec": 0}, {"s": "2026-10-19", "e": "2026-10-25", "ped": 1, "rec": 135.72}, {"s": "2026-10-26", "e": "2026-11-01", "ped": 0, "rec": 0}, {"s": "2026-11-02", "e": "2026-11-08", "ped": 0, "rec": 0}, {"s": "2026-11-09", "e": "2026-11-15", "ped": 3, "rec": 955.36}, {"s": "2026-11-16", "e": "2026-11-22", "ped": 0, "rec": 0}, {"s": "2026-11-23", "e": "2026-11-29", "ped": 0, "rec": 0}, {"s": "2026-11-30", "e": "2026-12-06", "ped": 0, "rec": 0}, {"s": "2026-12-07", "e": "2026-12-14", "ped": 1, "rec": 289.52, "now": true}], "posts": {"reels": 0, "stories": 1}, "week_vid": {"id": "17923992057533476", "kind": "story", "t": "2026-12-07T13:26:10-03:00", "ped": 1, "rec": 289.52, "views": 0, "url": ""}, "champs": [{"id": "17923992057533476", "kind": "story", "t": "2026-12-07T13:26:10-03:00", "ped": 1, "rec": 289.52, "views": 0, "url": ""}], "hours": [0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0], "n_orders": 8, "ppv": 0.5, "n_videos": 2, "ppv_nov": 0.5, "n_nov": 2, "total_ped": 8}, "week": {"orders": [["2026-12-08T07:00:46-03:00", 289.52]], "posts": [{"kind": "story", "t": "2026-12-07T13:26:10-03:00"}], "best": {"rec": 289.52, "ped": 1, "t0": "2026-12-08T07:00:46-03:00", "t1": "2026-12-08T07:00:46-03:00", "orders": [["2026-12-08T07:00:46-03:00", 289.52]], "n_posts": 1, "hrs": [13], "pdays": 1, "posts": [{"id": "17923992057533476", "kind": "story", "t": "2026-12-07T13:26:10-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/0ea3ba20-1265-4439-82c0-d530395beae3/17923992057533476.mp4", "views": 0, "media": "video"}]}, "orph": [], "show": []}, "tops": [{"rec": 955.36, "ped": 3, "t0": "2026-11-10T20:20:23-03:00", "t1": "2026-11-11T04:24:49-03:00", "orders": [["2026-11-10T20:20:23-03:00", 304.83], ["2026-11-10T21:51:48-03:00", 219.12], ["2026-11-11T04:24:49-03:00", 431.41]], "n_posts": 0, "hrs": [], "pdays": 0, "posts": []}, {"rec": 289.52, "ped": 1, "t0": "2026-12-08T07:00:46-03:00", "t1": "2026-12-08T07:00:46-03:00", "orders": [["2026-12-08T07:00:46-03:00", 289.52]], "n_posts": 1, "hrs": [13], "pdays": 1, "posts": [{"id": "17923992057533476", "kind": "story", "t": "2026-12-07T13:26:10-03:00", "url": "https://pyleyiwcydiznmrilviu.supabase.co/storage/v1/object/public/bucket/20e7665d-c518-4228-b49d-fb86f50dc905/0ea3ba20-1265-4439-82c0-d530395beae3/17923992057533476.mp4", "views": 0, "media": "video"}]}, {"rec": 275.64, "ped": 2, "t0": "2026-09-18T13:28:25-03:00", "t1": "2026-09-19T09:41:42-03:00", "orders": [["2026-09-18T13:28:25-03:00", 139.92], ["2026-09-19T09:41:42-03:00", 135.72]], "n_posts": 0, "hrs": [], "pdays": 0, "posts": []}], "comm": {"hours": [24, 13, 9, 4, 4, 6, 29, 62, 69, 104, 108, 92, 80, 92, 81, 65, 58, 68, 49, 55, 68, 81, 79, 56]}}</script>
 <script>
 {
 const D=JSON.parse(document.getElementById('data').textContent);
-const C=D.c,M=D.comm;
+const C=D.c,Wk=D.week,Tops=D.tops;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=(v,c)=>'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:c?2:0,maximumFractionDigits:c?2:0});
 const DW=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const dt=s=>{const [y,m,d]=s.slice(0,10).split('-').map(Number);return new Date(Date.UTC(y,m-1,d))};
 const dm=s=>{const x=dt(s);return x.getUTCDate()+'/'+String(x.getUTCMonth()+1).padStart(2,'0')};
-const hm=s=>s.slice(11,16).replace(':','h');
+const dwl=s=>DW[dt(s).getUTCDay()].toLowerCase();
+const hm=s=>String(+s.slice(11,13))+'h'+s.slice(14,16);
+const ms=s=>Date.parse(s);
 const pl=(n,a,b)=>n===1?a:b;
 const pct=(a,b)=>b>0?Math.round((a-b)/b*100):null;
 const VI='../v/';
-const dlIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>';
-const kindLbl=v=>v.kind==='reel'?'Reels':(v.photo?'Story (foto)':'Story');
-const vidName=v=>`${v.kind==='reel'?'reels':'story'}-${dm(v.t).replace('/','-')}.${v.photo?'jpg':'mp4'}`;
-const vidEl=(v,tag)=>v.photo?`<div class="vid"><img src="${VI}${esc(v.id)}.jpg" alt="Story em foto" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy">${tag?`<span class="tag">${esc(tag)}</span>`:''}</div>`:`<div class="vid"><video src="${VI}${esc(v.id)}.mp4" poster="${VI}${esc(v.id)}.jpg" preload="none" controls playsinline></video>${tag?`<span class="tag">${esc(tag)}</span>`:''}</div>`;
-const dlBtn=v=>`<a class="dl" href="${VI}${esc(v.id)}.${v.photo?'jpg':'mp4'}" download="${esc(C.first.toLowerCase()+'-'+vidName(v))}">${dlIco}<span>${v.photo?'Baixar foto':'Baixar vídeo'}</span></a>`;
-const H=document.getElementById('hero'),Mn=document.getElementById('main');
-const per=C.per,avg=C.avg,cup=C.cupom||'';
-const period=`${dm(C.days[0].d)} a ${dm(C.days[C.days.length-1].d)}`;
-const peakTxt=(arr)=>{const tot=arr.reduce((a,b)=>a+b,0);if(!tot)return null;let best=0,bi=9;for(let i=0;i<=18;i++){const s=arr.slice(i,i+6).reduce((a,b)=>a+b,0);if(s>best){best=s;bi=i}}return{from:bi,to:bi+6,share:Math.round(best/tot*100)}};
-const hoursBlock=(arr,own)=>{const p=peakTxt(arr);if(!p)return '';const mx=Math.max(...arr);return `<section><h2>${own?'Quando suas seguidoras compram':'Quando as clientes mais compram'}</h2><p class="sub">${own?'Pedidos com o seu cupom por hora do dia, desde setembro':'Pedidos com cupom de creators por hora do dia, na comunidade toda'}</p><div class="hours">${arr.map((n,h)=>`<div class="col ${h>=p.from&&h<p.to?'hot':''}" title="${h}h: ${n}"><div class="bar" style="height:${n?n/mx*100:2}%"></div></div>`).join('')}</div><div class="hl"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>23h</span></div><p class="note"><span class="big">${p.share}%</span><br>das compras acontecem <b>entre ${p.from}h e ${p.to}h</b>. Um story lembrando do cupom nessa faixa pega a cliente na hora em que ela compra.</p></section>`};
-const handle='@lamazonieskincare';
-if(C.mode==='welcome'){
-  H.innerHTML=`<img class="logo" src="/semana/brand/logo-creme.png" alt="L'Amazonie"><p class="when">Seu relatório da semana · ${period}</p><h1>${C.fem?'Bem-vinda':'Bem-vindo'}, ${esc(C.first)}!</h1><p class="lead">Toda segunda você recebe aqui como foi a sua semana: as vendas com o seu cupom, seus vídeos que mais venderam e o que fazer na semana seguinte. Esta é a sua largada.</p>`;
-  const top=M.top;
-  Mn.innerHTML=`
-  <section><h2>Seu cupom</h2><p class="sub">É ele que conta suas vendas. Coloque na tela e fale em todo vídeo</p><div style="text-align:center;padding:10px 0"><div class="coupon" style="color:var(--ink);border-color:var(--goldf)">${esc(cup||'Seu cupom')}</div></div></section>
-  <section><h2>Os vídeos que mais venderam na comunidade</h2><p class="sub">Toque para assistir e se inspirar. Todos de creators L'Amazonie</p><div class="rail">${top.map((v,i)=>`<article>${vidEl(v,i===0?'Mais vendeu':v.ped+' pedidos')}<h3>${kindLbl(v)} de ${dm(v.t)}</h3><p>${v.ped} ${pl(v.ped,'pedido','pedidos')} nas 48 horas seguintes.</p></article>`).join('')}</div><p class="note">Assista os primeiros segundos de cada um: é ali que a pessoa decide se para ou se passa.</p></section>
-  ${hoursBlock(M.hours,false)}
-  <section><h2>Sua primeira semana</h2><p class="sub">Quatro passos simples para a primeira venda</p><ol class="steps">
-   <li><div><b>Poste um story com o produto na mão</b><span>Mostre o sérum chegando ou sendo aplicado, com o cupom ${esc(cup)} escrito na tela.</span></div></li>
-   <li><div><b>Conte da sua sobrancelha</b><span>Fale para a câmera, do seu jeito: como ela é e por que você está usando. História de verdade vende mais.</span></div></li>
-   <li><div><b>Repita o cupom na hora certa</b><span>${(()=>{const p=peakTxt(M.hours);return p?`${p.share}% das compras acontecem entre ${p.from}h e ${p.to}h. Um lembrete nessa faixa ajuda.`:'Um lembrete curto do cupom no meio do dia ajuda.'})()}</span></div></li>
-   <li><div><b>Marque ${handle} em todo post</b><span>É assim que a gente encontra o seu vídeo e traz os números dele para este relatório.</span></div></li>
-  </ol></section>
-  <section class="end"><h2>A gente quer ver você vendendo.</h2><p>Na próxima segunda chega o seu primeiro relatório com números. Seu cupom:</p><div class="coupon">${esc(cup)}</div></section>
-  <footer>Dados: Inbazz (vendas com cupom e publicações da comunidade L'Amazonie). Período de ${period}/2026. "Pedidos em 48 h" conta as compras com o cupom da creator nas 48 horas depois do post. Relatório feito pela L'Amazonie só para você.</footer>`;
-} else {
-  const up=pct(per.rec,avg.rec),posts=C.posts.reels+C.posts.stories;
-  let h1,lead;
-  if(per.ped>0){h1=`${esc(C.first)}, ${per.ped} ${pl(per.ped,'pedido','pedidos')} e ${brl(per.rec)} em vendas.`;
-    lead=up===null?`Sua semana com o cupom ${esc(cup)}. Abaixo: o que deu certo, seus vídeos que mais vendem e o plano para a próxima.`:(up>=0?`Sua semana ficou <b>${up}% acima da sua média</b>. Abaixo: o que deu certo, seus vídeos que mais vendem e o plano para a próxima.`:`Sua média é ${brl(avg.rec)} por semana. Abaixo: o que deu certo, seus vídeos que mais vendem e como voltar para cima.`)}
-  else if(posts>0){h1=`${esc(C.first)}, você postou. Agora é virar venda.`;lead=`Foram ${posts} ${pl(posts,'post','posts')} com a L'Amazonie e nenhum pedido com o cupom ${esc(cup)} no período. Abaixo, o que já funcionou para você e o plano para a próxima semana.`}
-  else {h1=`${esc(C.first)}, bora voltar a vender?`;lead=`Neste período não teve post nem pedido com o cupom ${esc(cup)}. Abaixo, os seus vídeos que já venderam e um plano simples para a próxima semana.`}
-  const k=(l,n,d)=>`<div class="kpi"><div class="l">${l}</div><div class="num">${n}</div><div class="d">${d}</div></div>`;
-  const tk=per.ped?per.rec/per.ped:0;
-  H.innerHTML=`<img class="logo" src="/semana/brand/logo-creme.png" alt="L'Amazonie"><p class="when">Seu relatório da semana · ${period}</p><h1>${h1}</h1><p class="lead">${lead}</p><div class="kpis">
-   ${k('Vendas com seu cupom',brl(per.rec),'período anterior: '+brl(C.prev.rec))}
-   ${k('Pedidos',per.ped,avg.weeks?'sua média: '+String(avg.ped).replace('.',',')+' por semana':'')}
-   ${k('Sua comissão',brl(per.com,true),avg.weeks?'sua média: '+brl(avg.com):'')}
-   ${k('Valor médio do pedido',per.ped?brl(tk):'–',avg.tk?'seu normal: '+brl(avg.tk):'')}</div>`;
-  const dmax=Math.max(...C.days.map(d=>d.rec),1);
-  const dayNote=(()=>{const bd=C.days.reduce((a,b)=>b.rec>a.rec?b:a);const pd=C.days.filter(d=>d.reels+d.stories>0);
-    if(!per.ped&&!pd.length)return 'Sem posts e sem pedidos nestes dias. Um story com o cupom já coloca você de volta no jogo.';
-    if(!per.ped)return `Você postou em ${pd.length} ${pl(pd.length,'dia','dias')}, mas a venda ainda não veio. Veja abaixo o formato que já vendeu para você.`;
-    return `Seu melhor dia foi <b>${DW[dt(bd.d).getUTCDay()].toLowerCase()}, ${dm(bd.d)}</b>, com ${bd.ped} ${pl(bd.ped,'pedido','pedidos')} (${brl(bd.rec)}).`+(pd.length?` Você postou em ${pd.length} ${pl(pd.length,'dia','dias')}.`:'');})();
-  let html=`<section><h2>${per.ped?'Seu período dia a dia':'Seu período dia a dia'}</h2><p class="sub">Vendas com o cupom ${esc(cup)} em cada dia, em reais. As etiquetas mostram os dias em que você postou</p>
-   <div class="days">${C.days.map((d,i)=>`<div class="col">${d.rec?`<div class="v">${Math.round(d.rec).toLocaleString('pt-BR')}</div>`:''}<div class="bar${d.rec?'':' z'}" style="height:${d.rec?Math.max(4,d.rec/dmax*70):2}%;animation-delay:${i*40}ms"></div></div>`).join('')}</div>
-   <div class="xl">${C.days.map(d=>`<div><b>${DW[dt(d.d).getUTCDay()]}</b>${dm(d.d)}${d.reels?'<br><span class="dot">Reels</span>':''}${d.stories?'<br><span class="dot">'+d.stories+' story'+(d.stories>1?'s':'')+'</span>':''}</div>`).join('')}</div>
-   <p class="note">${dayNote}</p></section>`;
-  // semanas
-  const W=[...C.weeks].reverse();const wmax=Math.max(...W.map(w=>w.rec),1);const hist=C.weeks.filter(w=>!w.now);
-  const best=hist.length?hist.reduce((a,b)=>b.rec>a.rec?b:a):null;const bestId=best&&best.rec>0?best.s:null;
-  const wl=w=>{const s=dt(w.s),e=dt(w.e);return s.getUTCMonth()===e.getUTCMonth()?`${s.getUTCDate()} a ${dm(w.e)}`:`${dm(w.s)} a ${dm(w.e)}`};
-  const checks=[];
-  if(per.ped>0&&C.prev.ped<per.ped)checks.push(['Vendeu mais que no período anterior',`Foram ${per.ped} ${pl(per.ped,'pedido','pedidos')}, contra ${C.prev.ped} antes.`]);
-  if(per.ped>0&&up!==null&&up>=0)checks.push(['Ficou acima da sua média',`${brl(per.rec)} no período, contra ${brl(avg.rec)} na sua semana média.`]);
-  if(posts>0)checks.push(['Postou com a L\'Amazonie',`${C.posts.stories?C.posts.stories+' '+pl(C.posts.stories,'story','stories'):''}${C.posts.stories&&C.posts.reels?' e ':''}${C.posts.reels?C.posts.reels+' '+pl(C.posts.reels,'Reels','Reels'):''} no período. Quem aparece vende.`]);
-  const sd=C.days.filter(d=>d.ped>0).length;if(sd>=2)checks.push(['Vendeu em vários dias',`Teve pedido em ${sd} dias diferentes, não só num pico.`]);
-  if(per.itens3>0)checks.push(['Suas clientes levaram combos',`${per.itens3} ${pl(per.itens3,'pedido teve','pedidos tiveram')} 3 itens ou mais.`]);
-  if(per.ped&&avg.tk&&tk>avg.tk*1.03)checks.push(['Pedido maior que o seu normal',`Valor médio de ${brl(tk)}, acima do seu normal (${brl(avg.tk)}).`]);
-  if(C.week_vid&&C.week_vid.ped>0)checks.push(['Seu post virou venda',`${C.week_vid.ped} ${pl(C.week_vid.ped,'pedido','pedidos')} nas 48 horas depois do ${kindLbl(C.week_vid).toLowerCase()} de ${dm(C.week_vid.t)}.`]);
-  const histSec=`<section><h2>Sua semana no seu histórico</h2><p class="sub">Vendas com o seu cupom em cada semana, de segunda a domingo. A mais recente em cima</p>
-   <div class="wk" id="wk" style="--avg:${avg.rec/wmax*100}%">${W.map(w=>{const cl=w.now?'now':(w.s===bestId?'best':'');return `<div class="lab ${cl}">${wl(w)}${w.now?'<small>esta semana</small>':w.s===bestId?'<small>sua melhor</small>':''}</div><div class="trk ${cl}"><i style="width:${w.rec/wmax*100}%"></i></div><div class="val ${cl}">${brl(w.rec)}<small>${w.ped} ${pl(w.ped,'pedido','pedidos')}</small></div>`}).join('')}</div>
-   <div class="legend"><span><i style="background:var(--on)"></i>Esta semana</span>${bestId?'<span><i style="background:var(--goldf)"></i>Sua melhor semana</span>':''}${avg.weeks?`<span><i style="border-left:2px dashed var(--mut);width:2px;height:14px;border-radius:0"></i>Sua média: ${brl(avg.rec)} por semana</span>`:''}</div>
-   <p class="note">Esta edição tem 8 dias (segunda 7/12 a segunda 14/12). Daqui para a frente, toda semana vai de segunda a domingo.</p></section>`;
-  const checkSec=checks.length?`<section><h2>O que você fez certo</h2><p class="sub">Continue fazendo</p><ul class="checks">${checks.slice(0,4).map(c=>`<li><div class="ck" aria-hidden="true">✓</div><div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div></li>`).join('')}</ul></section>`:'';
-  html+=checkSec?`<div class="grid2">${histSec}${checkSec}</div>`:histSec;
-  if(C.week_vid){const v=C.week_vid;html+=`<section><h2>Seu vídeo da semana</h2><p class="sub">Toque para assistir. Baixe para repostar ou usar de base</p><div class="feat">${vidEl(v,'Esta semana')}<div><h3 style="font-size:22px;margin:0">${kindLbl(v)} de ${DW[dt(v.t).getUTCDay()].toLowerCase()}, ${dm(v.t)}</h3><p class="sub" style="margin:4px 0 0">Postado às ${hm(v.t)}</p><div class="stats"><div><span class="num">${v.ped}</span>${pl(v.ped,'pedido','pedidos')} em 48 h</div><div><span class="num">${brl(v.rec)}</span>em vendas</div>${v.kind==='reel'&&v.views?`<div><span class="num">${v.views.toLocaleString('pt-BR')}</span>visualizações</div>`:''}</div>${dlBtn(v)}</div></div></section>`}
-  const ch=C.champs.filter(v=>!C.week_vid||v.id!==C.week_vid.id||C.champs.length===1);
-  if(ch.length)html+=`<section><h2>Seus vídeos campeões</h2><p class="sub">Os seus posts que mais venderam desde setembro</p><div class="rail">${ch.map((v,i)=>`<article>${vidEl(v,i===0?'Mais vendeu':v.ped+' pedidos')}<h3>${kindLbl(v)} de ${dm(v.t)}</h3><div class="mini"><span><b>${v.ped}</b> ${pl(v.ped,'pedido','pedidos')} em 48 h</span><span><b>${brl(v.rec)}</b></span></div>${dlBtn(v)}</article>`).join('')}</div></section>`;
-  html+=hoursBlock(C.n_orders>=8?C.hours:M.hours,C.n_orders>=8);
-  const pk=peakTxt(C.n_orders>=8?C.hours:M.hours);
-  const champ=C.champs[0];
-  const steps=[];
-  if(C.ppv>0)steps.push([posts>=3?'Mantenha o ritmo de posts':'Poste mais vezes com a L\'Amazonie',`Desde setembro, cada post seu foi seguido, em média, de ${String(C.ppv).replace('.',',')} ${pl(C.ppv,'pedido','pedidos')} nas 48 horas seguintes. Cada post a mais é mais uma chance dessas.`]);
-  else steps.push(['Volte a postar com a L\'Amazonie',`Na comunidade, a maioria das vendas com cupom acontece nas 48 horas depois de um post. Sem post, a venda some.`]);
-  if(champ)steps.push([`Repita o formato do seu ${kindLbl(champ).toLowerCase()} campeão`,`O de ${dm(champ.t)} trouxe ${champ.ped} ${pl(champ.ped,'pedido','pedidos')}. Assista de novo e grave um parecido, com um começo diferente.`]);
-  else steps.push(['Conte da sua sobrancelha para a câmera','Fale do seu jeito: como ela é e por que você está usando. História de verdade vende mais que só mostrar o produto.']);
-  steps.push(['Lembre do cupom na hora certa',pk?`${pk.share}% das compras acontecem entre ${pk.from}h e ${pk.to}h. Um story curto com o cupom ${cup} nessa faixa ajuda.`:`Um story curto com o cupom ${cup} no meio do dia ajuda.`]);
-  steps.push([`Cupom na tela e ${handle} marcado`,'Cupom escrito fica fácil de copiar. E a marcação é como a gente acha o seu vídeo para este relatório.']);
-  html+=`<section><h2>Para a próxima semana</h2><p class="sub">Quatro passos, do mais importante para o menos</p><ol class="steps">${steps.map(s=>`<li><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></li>`).join('')}</ol></section>`;
-  const endH=per.ped>0?(up!==null&&up>=0?`Semana boa, ${esc(C.first)}. Bora repetir.`:`Cada post seu é uma chance de venda, ${esc(C.first)}.`):`A próxima venda está a um post de distância.`;
-  html+=`<section class="end"><h2>${endH}</h2><p>${C.total_ped?`Desde setembro foram ${C.total_ped} ${pl(C.total_ped,'pedido','pedidos')} com o seu cupom.`:'Seu cupom está pronto para a primeira venda.'} Seu cupom:</p><div class="coupon">${esc(cup)}</div></section>
-  <footer>Dados: Inbazz (vendas com o cupom ${esc(cup)} e publicações marcando a L'Amazonie). Período de segunda 7/12 a segunda 14/12/2026, comparado com os 8 dias anteriores (29/11 a 6/12). "Pedidos em 48 h" conta as compras com o seu cupom nas 48 horas depois do post; quando há dois posts seguidos, o pedido conta só para o mais recente. Comissão registrada na Inbazz. Relatório feito pela L'Amazonie só para você.</footer>`;
-  Mn.innerHTML=html;
-}
+const kl=p=>p.kind==='reel'?'Reels':(p.media==='photo'?'Story foto':'Story');
+const media=p=>p.media==='video'?`<video src="${VI}${esc(p.id)}.mp4" poster="${VI}${esc(p.id)}.jpg" preload="none" controls playsinline></video>`:p.media==='photo'?`<img src="${VI}${esc(p.id)}.jpg" alt="Story em foto" loading="lazy">`:'';
+const item=p=>`<div class="it"><div class="vid">${media(p)}<span class="ty">${kl(p)}</span></div><small>${dwl(p.t)}, ${dm(p.t)} · ${hm(p.t)}</small>${p.media!=='none'?`<a class="dl" href="${VI}${esc(p.id)}.${p.media==='photo'?'jpg':'mp4'}" download="${esc(C.first.toLowerCase())}-${p.kind}-${p.t.slice(0,10)}-${p.t.slice(11,13)}h${p.t.slice(14,16)}.${p.media==='photo'?'jpg':'mp4'}">Baixar</a>`:''}</div>`;
+const legend=(x)=>`<div class="lg"><span><i style="background:var(--goldf);transform:rotate(45deg)"></i>Story</span><span><i style="background:#E07A3F;transform:rotate(45deg)"></i>Reels</span><span><i style="background:var(--on);border-radius:50%"></i>Pedido</span>${x?'<span><i style="border:2.5px solid #C2552D;border-radius:50%"></i>Pedido sem post nos 3 dias antes</span>':''}</div>`;
+const moment=(w,title)=>{const a=ms(w.t0)-24*3600e3,b=Math.max(ms(w.t1),ms(w.t0)+6*3600e3),sp=b-a,x=t=>Math.min(100,Math.max(0,(ms(t)-a)/sp*100));
+ const z=new Date(a-3*3600e3).toISOString();
+ return `<div class="mom"><div class="mh"><div><b>${title}</b><small>${dwl(w.t0)}, ${dm(w.t0)}, ${hm(w.t0)} até ${dwl(w.t1)}, ${dm(w.t1)}, ${hm(w.t1)}</small></div><div class="m">${brl(w.rec)}<small>${w.ped} ${pl(w.ped,'pedido','pedidos')} · ${w.n_posts} ${pl(w.n_posts,'post','posts')}</small></div></div>
+ <div class="tl"><div class="ax"></div><div class="win" style="left:${x(w.t0)}%;width:${Math.max(1,x(w.t1)-x(w.t0))}%"></div>${w.posts.map(p=>`<span class="p ${p.kind==='reel'?'r':''}" style="left:${x(p.t)}%" title="${kl(p)} ${hm(p.t)}"></span>`).join('')}${w.orders.map(o=>`<span class="o" style="left:${x(o[0])}%" title="${hm(o[0])} ${brl(o[1])}"></span>`).join('')}</div>
+ <div class="tle"><span>${dm(z)}, ${hm(z)}</span><span>${dm(w.t1)}, ${hm(w.t1)}</span></div>
+ ${w.posts.length?`<div class="strip">${w.posts.map(item).join('')}</div>${w.n_posts>w.posts.length?`<p class="note" style="margin-top:6px">Mostrando ${w.posts.length} dos ${w.n_posts} posts do período.</p>`:''}`:`<p class="note">Nenhum post marcando a L'Amazonie apareceu nesse período.</p>`}</div>`};
+const per=C.per,avg=C.avg,cup=C.cupom;
+const up=pct(per.rec,avg.rec),tk=per.ped?per.rec/per.ped:0;
+const k=(l,n,d)=>`<div class="kpi"><div class="l">${l}</div><div class="num">${n}</div><div class="d">${d}</div></div>`;
+const nposts=Wk.posts.length;
+let h1,lead;
+if(per.ped>0){h1=`${esc(C.first)}, ${per.ped} ${pl(per.ped,'pedido','pedidos')} e ${brl(per.rec)} em vendas.`;
+ lead=(up===null?`Sua semana com o cupom ${esc(cup)}.`:up>=0?`Sua semana ficou <b>${up>=100?(per.rec/avg.rec).toLocaleString('pt-BR',{maximumFractionDigits:1})+' vezes a sua média':up+'% acima da sua média'}</b>.`:`Sua média é ${brl(avg.rec)} por semana.`)+' Abaixo: quando você postou, quando a venda veio e o que repetir na próxima semana.'}
+else if(nposts>0){h1=`${esc(C.first)}, você postou. Agora é virar venda.`;lead=`Foram ${nposts} ${pl(nposts,'post','posts')} com a L'Amazonie e nenhum pedido com o cupom ${esc(cup)} no período. Abaixo, os momentos em que você mais vendeu e o que repetir.`}
+else{h1=`${esc(C.first)}, bora voltar a vender?`;lead=`Neste período não teve post nem pedido com o cupom ${esc(cup)}. Abaixo, os momentos em que você mais vendeu e um plano simples para a próxima semana.`}
+document.getElementById('hero').innerHTML=`<img class="logo" src="/semana/brand/logo-creme.png" alt="L'Amazonie"><p class="when">Seu relatório da semana · ${dm(C.days[0].d)} a ${dm(C.days[7].d)}</p><h1>${h1}</h1><p class="lead">${lead}</p><div class="kpis">
+ ${k('Vendas com seu cupom',brl(per.rec),'período anterior: '+brl(C.prev.rec))}
+ ${k('Pedidos',per.ped,avg.weeks?'sua média: '+String(avg.ped).replace('.',',')+' por semana':'')}
+ ${k('Sua comissão',brl(per.com,true),avg.weeks?'sua média: '+brl(avg.com):'')}
+ ${k('Valor médio do pedido',per.ped?brl(tk):'–',avg.tk?'seu normal: '+brl(avg.tk):'')}</div>`;
+// linha do tempo da semana
+const A=ms(C.days[0].d+'T00:00:00-03:00'),B=ms(C.days[7].d+'T23:59:59-03:00'),X=t=>(ms(t)-A)/(B-A)*100;
+const orph=new Set(Wk.orph.map(o=>o[0]));
+const bw=Wk.best;
+let html=`<section><h2>Sua semana na linha do tempo</h2><p class="sub">Em cima, cada post seu. Embaixo, cada pedido com o cupom ${esc(cup)}, na hora em que aconteceu</p>
+ <div class="tl"><div class="ax"></div>${C.days.map((d,i)=>i?`<div class="gd" style="left:${i/8*100}%"></div>`:'').join('')}${bw?`<div class="win" style="left:${X(bw.t0)}%;width:${Math.max(1,X(bw.t1)-X(bw.t0))}%"></div>`:''}${Wk.posts.map(p=>`<span class="p ${p.kind==='reel'?'r':''}" style="left:${X(p.t)}%" title="${kl(p)} ${hm(p.t)}"></span>`).join('')}${Wk.orders.map(o=>`<span class="o ${orph.has(o[0])?'x':''}" style="left:${X(o[0])}%" title="${hm(o[0])} ${brl(o[1])}"></span>`).join('')}</div>
+ <div class="tld" style="grid-template-columns:repeat(8,minmax(0,1fr))">${C.days.map(d=>`<div><b>${DW[dt(d.d).getUTCDay()]}</b>${dm(d.d)}<span>${d.rec?Math.round(d.rec).toLocaleString('pt-BR'):'·'}</span></div>`).join('')}</div>
+ ${legend(orph.size>0)}
+ <p class="note">${!per.ped&&!nposts?'Sem posts e sem pedidos nestes dias. Uma sequência de stories com o cupom já coloca você de volta no jogo.':'O número embaixo de cada dia é o valor vendido, em reais.'+(bw?' A faixa verde na linha marca as suas melhores 48 horas da semana.':'')}</p></section>`;
+if(Wk.orph.length){const v=Wk.orph.reduce((a,o)=>a+o[1],0),days=[...new Set(Wk.orph.map(o=>dwl(o[0])+', '+dm(o[0])))];
+ html+=`<div class="alert"><b>${Wk.orph.length} ${pl(Wk.orph.length,'pedido veio','pedidos vieram')} sem nenhum post seu nos 3 dias antes</b><span>${pl(Wk.orph.length,'Foi','Foram')} ${brl(v)} em ${days.join(' e ')}. Se você postou nesses dias, marque @lamazonieskincare: é assim que o post entra no seu relatório. Se não postou, é sinal de que seus posts antigos continuam vendendo.</span></div>`}
+if(bw)html+=`<section><h2>Seu melhor momento da semana</h2><p class="sub">As 48 horas em que você mais vendeu e tudo o que você postou ali, desde um dia antes da primeira venda</p>${moment(bw,'Melhores 48 horas')}</section>`;
+if(!bw&&Wk.show.length)html+=`<section><h2>O que você postou na semana</h2><p class="sub">Ainda sem pedido com o cupom depois deles. Compare com os seus melhores momentos, logo abaixo</p><div class="strip">${Wk.show.map(item).join('')}</div></section>`;
+// historico + acertos
+const W=[...C.weeks].reverse(),wmax=Math.max(...W.map(w=>w.rec),1),hist=C.weeks.filter(w=>!w.now);
+const best=hist.length?hist.reduce((a,b)=>b.rec>a.rec?b:a):null,bestId=best&&best.rec>0?best.s:null;
+const wl=w=>{const s=dt(w.s),e=dt(w.e);return s.getUTCMonth()===e.getUTCMonth()?`${s.getUTCDate()} a ${dm(w.e)}`:`${dm(w.s)} a ${dm(w.e)}`};
+const posts=nposts,pdays=new Set(Wk.posts.map(p=>p.t.slice(0,10))).size,sd=C.days.filter(d=>d.ped>0).length;
+const checks=[];
+if(per.ped&&up!==null&&up>=0)checks.push(['Ficou acima da sua média',`${brl(per.rec)} no período, contra ${brl(avg.rec)} na sua semana média.`]);
+if(posts)checks.push([`Postou em ${pdays} ${pl(pdays,'dia','dias')}`,`Foram ${posts} ${pl(posts,'post','posts')} marcando a L'Amazonie. Quem aparece vende.`]);
+if(sd>=2)checks.push(['Vendeu em vários dias',`Teve pedido em ${sd} dias diferentes, não só num pico.`]);
+if(per.itens3>0)checks.push(['Suas clientes levaram combos',`${per.itens3} ${pl(per.itens3,'pedido teve','pedidos tiveram')} 3 itens ou mais.`]);
+html+=`<div class="grid2"><section><h2>Sua semana no seu histórico</h2><p class="sub">Vendas com o seu cupom em cada semana, de segunda a domingo. A mais recente em cima</p>
+ <div class="wk" style="--avg:${avg.rec/wmax*100}%">${W.map(w=>{const cl=w.now?'now':(w.s===bestId?'best':'');return `<div class="lab ${cl}">${wl(w)}${w.now?'<small>esta semana</small>':w.s===bestId?'<small>sua melhor</small>':''}</div><div class="trk ${cl}"><i style="width:${w.rec/wmax*100}%"></i></div><div class="val ${cl}">${brl(w.rec)}<small>${w.ped} ${pl(w.ped,'pedido','pedidos')}</small></div>`}).join('')}</div>
+ <div class="legend"><span><i style="background:var(--on)"></i>Esta semana</span>${bestId?'<span><i style="background:var(--goldf)"></i>Sua melhor semana</span>':''}${avg.weeks?`<span><i style="border-left:2px dashed var(--mut);width:2px;height:14px;border-radius:0"></i>Sua média: ${brl(avg.rec)} por semana</span>`:''}</div></section>
+ ${checks.length?`<section><h2>O que você fez certo</h2><p class="sub">Continue fazendo</p><ul class="checks">${checks.slice(0,4).map(c=>`<li><div class="ck" aria-hidden="true">✓</div><div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div></li>`).join('')}</ul></section>`:''}</div>`;
+const tops=Tops.filter(w=>w.ped>0);
+if(tops.length)html+=`<section><h2>Seus ${tops.length>1?tops.length+' melhores momentos':'melhor momento'} desde setembro</h2><p class="sub">As 48 horas em que você mais vendeu até hoje, e o que estava no ar em cada uma. Assista de novo: é o que funciona para você</p>${tops.map((w,i)=>bw&&w.t0===bw.t0?`<div class="mom"><div class="mh"><div><b>${i+1}º melhor momento</b><small>${dwl(w.t0)}, ${dm(w.t0)} até ${dwl(w.t1)}, ${dm(w.t1)}</small></div><div class="m">${brl(w.rec)}<small>${w.ped} ${pl(w.ped,'pedido','pedidos')} · ${w.n_posts} ${pl(w.n_posts,'post','posts')}</small></div></div><p class="note"><b>É o desta semana</b>, mostrado acima.${i===0?' Você acabou de bater o seu recorde.':''}</p></div>`:moment(w,`${i+1}º melhor momento`)).join('')}</section>`;
+// horario
+const peak=arr=>{const tot=arr.reduce((a,b)=>a+b,0);if(!tot)return null;let b=0,bi=9;for(let i=0;i<=18;i++){const s=arr.slice(i,i+6).reduce((a,b)=>a+b,0);if(s>b){b=s;bi=i}}return{from:bi,to:bi+6,share:Math.round(b/tot*100)}};
+const own=C.n_orders>=8,HR=own?C.hours:D.comm.hours,pk=peak(HR),mx=Math.max(...HR);
+if(pk)html+=`<section><h2>${own?'Quando suas seguidoras compram':'Quando as clientes mais compram'}</h2><p class="sub">${own?'Pedidos com o seu cupom por hora do dia, desde setembro':'Pedidos com cupom de creators por hora do dia, na comunidade toda'}</p><div class="hours">${HR.map((n,h)=>`<div class="col ${h>=pk.from&&h<pk.to?'hot':''}"><div class="bar" style="height:${n?n/mx*100:2}%"></div></div>`).join('')}</div><div class="hl"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>23h</span></div><p class="note"><span class="big">${pk.share}%</span><br>das compras acontecem <b>entre ${pk.from}h e ${pk.to}h</b>.</p></section>`;
+// plano
+const ref=tops[0]||bw,steps=[];
+if(ref&&ref.n_posts){const h0=Math.min(...ref.hrs),h1=Math.max(...ref.hrs)+1,nd=ref.pdays;
+ steps.push(['Repita a sequência do seu melhor momento',`Entre ${dm(ref.t0)} e ${dm(ref.t1)} você postou ${ref.n_posts} ${pl(ref.n_posts,'post','posts')} em ${nd} ${pl(nd,'dia','dias')}, entre ${h0}h e ${h1}h, e vieram ${ref.ped} ${pl(ref.ped,'pedido','pedidos')}. Assista de novo e faça uma sequência parecida.`])}
+else steps.push(['Poste uma sequência de stories com a L\'Amazonie','Na comunidade, 12 das 15 melhores 48 horas de vendas tinham stories no ar.']);
+steps.push(['Poste em sequência, não um story solto','Os melhores momentos têm vários stories seguidos: produto na mão, aplicação, cupom. Um só some rápido.']);
+if(pk)steps.push(['Lembre do cupom na hora em que elas compram',`${pk.share}% das compras acontecem entre ${pk.from}h e ${pk.to}h. Um story curto com o cupom ${cup} nessa faixa ajuda.`]);
+steps.push(['Cupom na tela e @lamazonieskincare marcado','Cupom escrito fica fácil de copiar. E a marcação é como a gente acha o seu post para este relatório.']);
+html+=`<section><h2>Para a próxima semana</h2><p class="sub">Quatro passos, do mais importante para o menos</p><ol class="steps">${steps.map(s=>`<li><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></li>`).join('')}</ol></section>
+ <section class="end"><h2>${per.ped&&up!==null&&up>=0?`Semana boa, ${esc(C.first)}. Bora repetir.`:per.ped?`Cada sequência sua é uma chance de venda, ${esc(C.first)}.`:'A próxima venda está a uma sequência de stories de distância.'}</h2><p>${C.total_ped?`Desde setembro foram ${C.total_ped} ${pl(C.total_ped,'pedido','pedidos')} com o seu cupom.`:''} Seu cupom:</p><div class="coupon">${esc(cup)}</div></section>
+ <footer>Dados: Inbazz (vendas com o cupom ${esc(cup)} e publicações marcando a L'Amazonie). Período de segunda 7/12 a segunda 14/12/2026 (esta edição tem 8 dias), comparado com os 8 dias anteriores. "Melhor momento" é o período de 48 horas com mais valor vendido; os posts mostrados vão de 24 horas antes da primeira venda até a última. A venda é registrada pelo cupom, não pelo post: o relatório mostra o que estava no ar quando ela aconteceu. Relatório feito pela L'Amazonie só para você.</footer>`;
+document.getElementById('main').innerHTML=html;
 document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true);
 }
 </script></body></html>
