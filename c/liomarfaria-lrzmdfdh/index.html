@@ -1,0 +1,200 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive">
+<title>L'Amazonie · Seu relatório da semana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700;800&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F1E6,#0A1C18);--card:light-dark(#FFFFFF,#11302A);--ink:light-dark(#12231F,#F2ECDD);--mut:light-dark(#56655F,#A8B8B1);--line:light-dark(#E4DCCB,#22443C);--g:#0E423A;--gd:#0A302A;--cr:#F2ECDD;--gold:light-dark(#9A7A28,#D7B65E);--goldf:#C9A54A;--soft:light-dark(#E9F0EC,#173A33);--bar:light-dark(#CFDDD6,#2B5248);--on:light-dark(#0E423A,#5FA58F);--onT:light-dark(#0E423A,#7CC3AC)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sora,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Roboto Condensed",Sora,sans-serif;letter-spacing:-.01em}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--g);color:var(--cr);padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:28px}
+.logo{height:22px;display:block;margin-bottom:28px}
+.when{font-size:14px;color:#D9CFB8;margin:0 0 10px}
+.hero h1{font-size:clamp(32px,7vw,50px);line-height:1.04;margin:0 0 12px;font-weight:800;max-width:18ch}
+.hero p.lead{margin:0;font-size:17px;color:#E6DECB;max-width:48ch}
+.hero b{color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
+.kpi{background:var(--gd);border-radius:14px;padding:14px 14px 12px}
+.kpi .l{font-size:13px;color:#C9BFA8}
+.kpi .num{font-size:clamp(26px,6vw,34px);font-weight:700;line-height:1.1;color:#fff;white-space:nowrap}
+.kpi .d{font-size:13px;color:#E3C878;margin-top:2px}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+main{padding-block:8px 40px}
+section{background:var(--card);border-radius:18px;padding:22px 18px;margin-top:14px;border:1px solid var(--line)}
+section h2{font-size:clamp(24px,4.6vw,30px);line-height:1.1;margin:0 0 6px;font-weight:700}
+section .sub{color:var(--mut);margin:0 0 18px;font-size:15px}
+.grid2{display:grid;gap:14px}
+@media(min-width:900px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:14px}.grid2>section{margin-top:0}}
+.days{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end;height:190px;border-bottom:1px solid var(--line);padding-top:24px}
+.col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bar{width:100%;max-width:52px;border-radius:8px 8px 3px 3px;background:var(--on);min-height:3px}
+.bar.z{background:var(--bar)}
+.v{font-size:13px;font-weight:600;white-space:nowrap;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.xl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;color:var(--mut);margin-top:6px}
+.xl b{display:block;color:var(--ink);font-weight:600}
+.dot{display:inline-block;margin-top:6px;background:var(--goldf);color:#1b1503;border-radius:20px;padding:1px 7px;font-size:12px;font-weight:600;white-space:nowrap}
+.note{margin:14px 0 0;font-size:15px;color:var(--mut)}
+.note b{color:var(--ink)}
+.wk{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:4px 12px;align-items:center}
+.wk .lab{font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wk .lab small{display:block;font-size:13px;font-weight:600;color:var(--gold);line-height:1.2}
+.wk .now{font-weight:700}
+.trk{position:relative;height:22px}
+.trk i{position:absolute;left:0;top:3px;bottom:3px;border-radius:0 6px 6px 0;background:var(--bar)}
+.trk.now i{background:var(--on)}
+.trk.best i{background:var(--goldf)}
+.trk::after{content:"";position:absolute;top:-4px;bottom:-4px;left:var(--avg);border-left:2px dashed var(--mut);opacity:.6}
+.wk .val{font-size:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wk .val small{display:block;font-size:13px;color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hours{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;align-items:end;height:120px;border-bottom:1px solid var(--line)}
+.hours .bar{border-radius:3px 3px 1px 1px;background:var(--bar)}
+.hours .hot .bar{background:var(--on)}
+.hl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
+.big{font-family:"Roboto Condensed",sans-serif;font-size:44px;font-weight:800;line-height:1;color:var(--onT)}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.checks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.ck{width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--onT);display:grid;place-items:center;font-weight:700}
+.checks b{display:block}
+.checks span{color:var(--mut);font-size:15px}
+.feat{display:grid;gap:18px}
+@media(min-width:700px){.feat{grid-template-columns:260px minmax(0,1fr);align-items:center}}
+.feat .vid{width:100%;max-width:270px;margin:0 auto}
+.vid{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#0a1714}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;top:10px;left:10px;background:var(--goldf);color:#1b1503;font-size:13px;font-weight:700;border-radius:20px;padding:4px 10px;pointer-events:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px 22px;margin:10px 0 14px}
+.stats div{font-size:14px;color:var(--mut)}
+.stats .num{display:block;font-size:30px;font-weight:700;color:var(--ink);line-height:1.05}
+.dl{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;background:light-dark(var(--g),var(--cr));color:light-dark(var(--cr),var(--g));text-decoration:none;font-weight:600;font-size:15px}
+.dl:active{transform:scale(.98)}
+.dl:focus-visible{outline:3px solid var(--goldf);outline-offset:2px}
+.dl svg{width:18px;height:18px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(72%,240px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.rail>article{scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
+.rail h3{font-size:19px;margin:4px 0 0;line-height:1.15}
+.rail p{margin:0;font-size:14px;color:var(--mut)}
+.rail .dl{width:100%;margin-top:auto}
+.mini{display:flex;gap:14px;font-size:14px;flex-wrap:wrap}
+.mini b{font-family:"Roboto Condensed",sans-serif;font-size:20px}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:16px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:12px;background:var(--g);color:var(--cr);display:grid;place-items:center;font-family:"Roboto Condensed";font-size:22px;font-weight:800}
+.steps b{display:block;font-size:17px;line-height:1.3}
+.steps span{color:var(--mut);font-size:15px}
+.end{background:var(--g);color:var(--cr);border:0;text-align:center;padding:34px 20px}
+.end h2{font-size:clamp(26px,5vw,36px);max-width:22ch;margin:0 auto 10px}
+.end p{color:#E3D9C2;max-width:44ch;margin:0 auto}
+.coupon{display:inline-block;margin-top:18px;border:2px dashed var(--goldf);border-radius:12px;padding:8px 22px;font-family:"Roboto Condensed";font-size:28px;font-weight:800;letter-spacing:.06em;color:#fff;max-width:100%;overflow-wrap:anywhere}
+footer{color:var(--mut);font-size:13px;padding:18px 0 calc(28px + env(safe-area-inset-bottom,0px));line-height:1.5}
+.r{white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){.days .bar{transform-origin:bottom;animation:up .5s ease-out both}@keyframes up{from{transform:scaleY(0)}to{transform:scaleY(1)}}}
+</style></head><body>
+<header class="hero"><div class="wrap" id="hero"></div></header>
+<main class="wrap" id="main"></main>
+<script type="application/json" id="data">{"c": {"u": "liomarfaria", "slug": "liomarfaria-lrzmdfdh", "mode": "full", "first": "Liomar", "cupom": "LIOMAR", "fem": true, "per": {"ped": 5, "rec": 1353.75, "com": 135.36, "itens3": 3}, "prev": {"ped": 7, "rec": 1434.7}, "avg": {"rec": 1038.12, "ped": 5.2, "com": 103.79, "tk": 201.43, "weeks": 13}, "days": [{"d": "2026-12-07", "ped": 1, "rec": 135.72, "reels": 0, "stories": 0}, {"d": "2026-12-08", "ped": 0, "rec": 0, "reels": 0, "stories": 0}, {"d": "2026-12-09", "ped": 0, "rec": 0, "reels": 0, "stories": 0}, {"d": "2026-12-10", "ped": 1, "rec": 139.92, "reels": 0, "stories": 0}, {"d": "2026-12-11", "ped": 0, "rec": 0, "reels": 0, "stories": 0}, {"d": "2026-12-12", "ped": 0, "rec": 0, "reels": 0, "stories": 0}, {"d": "2026-12-13", "ped": 1, "rec": 218.24, "reels": 0, "stories": 0}, {"d": "2026-12-14", "ped": 2, "rec": 859.87, "reels": 0, "stories": 0}], "weeks": [{"s": "2026-09-07", "e": "2026-09-13", "ped": 1, "rec": 211.69}, {"s": "2026-09-14", "e": "2026-09-20", "ped": 4, "rec": 779.07}, {"s": "2026-09-21", "e": "2026-09-27", "ped": 2, "rec": 437.36}, {"s": "2026-09-28", "e": "2026-10-04", "ped": 10, "rec": 1895.41}, {"s": "2026-10-05", "e": "2026-10-11", "ped": 4, "rec": 769.02}, {"s": "2026-10-12", "e": "2026-10-18", "ped": 6, "rec": 1412.58}, {"s": "2026-10-19", "e": "2026-10-25", "ped": 7, "rec": 1525.44}, {"s": "2026-10-26", "e": "2026-11-01", "ped": 4, "rec": 940.31}, {"s": "2026-11-02", "e": "2026-11-08", "ped": 3, "rec": 760.23}, {"s": "2026-11-09", "e": "2026-11-15", "ped": 10, "rec": 1906.67}, {"s": "2026-11-16", "e": "2026-11-22", "ped": 9, "rec": 1423.07}, {"s": "2026-11-23", "e": "2026-11-29", "ped": 1, "rec": 151.05}, {"s": "2026-11-30", "e": "2026-12-06", "ped": 6, "rec": 1283.65}, {"s": "2026-12-07", "e": "2026-12-14", "ped": 5, "rec": 1353.75, "now": true}], "posts": {"reels": 0, "stories": 0}, "week_vid": null, "champs": [{"id": "18076397630760076", "kind": "story", "t": "2026-11-10T12:48:49-03:00", "ped": 5, "rec": 1047.28, "views": 171, "url": ""}, {"id": "18098748986485863", "kind": "reel", "t": "2026-11-30T23:45:45-03:00", "ped": 4, "rec": 1008.01, "views": 134, "url": "https://www.instagram.com/p/DgY8BCdNxxh"}, {"id": "17957859447314381", "kind": "reel", "t": "2026-11-17T19:33:13-03:00", "ped": 5, "rec": 766.5, "views": 140, "url": "https://www.instagram.com/p/Df3Awsyov5n"}], "hours": [1, 1, 1, 0, 0, 0, 2, 3, 1, 5, 8, 7, 5, 4, 5, 1, 2, 7, 3, 5, 1, 5, 2, 3], "n_orders": 72, "ppv": 1.3, "n_videos": 29, "ppv_nov": 2.4, "n_nov": 8, "total_ped": 72}, "comm": {"hours": [24, 13, 9, 4, 4, 6, 29, 62, 69, 104, 108, 92, 80, 92, 81, 65, 58, 68, 49, 55, 68, 81, 79, 56], "peak": 41, "ppp": 0.38, "top": [{"id": "18122181548069683", "kind": "story", "t": "2026-11-08T17:14:14-03:00", "ped": 8, "rec": 2217.1, "views": 0, "url": ""}, {"id": "18334271653275092", "kind": "story", "t": "2026-09-14T22:08:07-03:00", "ped": 10, "rec": 1867.33, "views": 0, "url": ""}, {"id": "17996409654038491", "kind": "story", "t": "2026-09-24T07:46:54-03:00", "ped": 8, "rec": 1584.88, "views": 0, "url": ""}, {"id": "18132523022511488", "kind": "story", "t": "2026-11-30T17:04:18-03:00", "ped": 7, "rec": 1571.43, "views": 315, "url": ""}, {"id": "18144498745614866", "kind": "story", "t": "2026-11-11T15:31:14-03:00", "ped": 5, "rec": 1400.47, "views": 0, "url": ""}], "n_orders": 1356}}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const C=D.c,M=D.comm;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=(v,c)=>'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:c?2:0,maximumFractionDigits:c?2:0});
+const DW=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const dt=s=>{const [y,m,d]=s.slice(0,10).split('-').map(Number);return new Date(Date.UTC(y,m-1,d))};
+const dm=s=>{const x=dt(s);return x.getUTCDate()+'/'+String(x.getUTCMonth()+1).padStart(2,'0')};
+const hm=s=>s.slice(11,16).replace(':','h');
+const pl=(n,a,b)=>n===1?a:b;
+const pct=(a,b)=>b>0?Math.round((a-b)/b*100):null;
+const VI='../v/';
+const dlIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>';
+const kindLbl=v=>v.kind==='reel'?'Reels':(v.photo?'Story (foto)':'Story');
+const vidName=v=>`${v.kind==='reel'?'reels':'story'}-${dm(v.t).replace('/','-')}.${v.photo?'jpg':'mp4'}`;
+const vidEl=(v,tag)=>v.photo?`<div class="vid"><img src="${VI}${esc(v.id)}.jpg" alt="Story em foto" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy">${tag?`<span class="tag">${esc(tag)}</span>`:''}</div>`:`<div class="vid"><video src="${VI}${esc(v.id)}.mp4" poster="${VI}${esc(v.id)}.jpg" preload="none" controls playsinline></video>${tag?`<span class="tag">${esc(tag)}</span>`:''}</div>`;
+const dlBtn=v=>`<a class="dl" href="${VI}${esc(v.id)}.${v.photo?'jpg':'mp4'}" download="${esc(C.first.toLowerCase()+'-'+vidName(v))}">${dlIco}<span>${v.photo?'Baixar foto':'Baixar vídeo'}</span></a>`;
+const H=document.getElementById('hero'),Mn=document.getElementById('main');
+const per=C.per,avg=C.avg,cup=C.cupom||'';
+const period=`${dm(C.days[0].d)} a ${dm(C.days[C.days.length-1].d)}`;
+const peakTxt=(arr)=>{const tot=arr.reduce((a,b)=>a+b,0);if(!tot)return null;let best=0,bi=9;for(let i=0;i<=18;i++){const s=arr.slice(i,i+6).reduce((a,b)=>a+b,0);if(s>best){best=s;bi=i}}return{from:bi,to:bi+6,share:Math.round(best/tot*100)}};
+const hoursBlock=(arr,own)=>{const p=peakTxt(arr);if(!p)return '';const mx=Math.max(...arr);return `<section><h2>${own?'Quando suas seguidoras compram':'Quando as clientes mais compram'}</h2><p class="sub">${own?'Pedidos com o seu cupom por hora do dia, desde setembro':'Pedidos com cupom de creators por hora do dia, na comunidade toda'}</p><div class="hours">${arr.map((n,h)=>`<div class="col ${h>=p.from&&h<p.to?'hot':''}" title="${h}h: ${n}"><div class="bar" style="height:${n?n/mx*100:2}%"></div></div>`).join('')}</div><div class="hl"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>23h</span></div><p class="note"><span class="big">${p.share}%</span><br>das compras acontecem <b>entre ${p.from}h e ${p.to}h</b>. Um story lembrando do cupom nessa faixa pega a cliente na hora em que ela compra.</p></section>`};
+const handle='@lamazonieskincare';
+if(C.mode==='welcome'){
+  H.innerHTML=`<img class="logo" src="/semana/brand/logo-creme.png" alt="L'Amazonie"><p class="when">Seu relatório da semana · ${period}</p><h1>${C.fem?'Bem-vinda':'Bem-vindo'}, ${esc(C.first)}!</h1><p class="lead">Toda segunda você recebe aqui como foi a sua semana: as vendas com o seu cupom, seus vídeos que mais venderam e o que fazer na semana seguinte. Esta é a sua largada.</p>`;
+  const top=M.top;
+  Mn.innerHTML=`
+  <section><h2>Seu cupom</h2><p class="sub">É ele que conta suas vendas. Coloque na tela e fale em todo vídeo</p><div style="text-align:center;padding:10px 0"><div class="coupon" style="color:var(--ink);border-color:var(--goldf)">${esc(cup||'Seu cupom')}</div></div></section>
+  <section><h2>Os vídeos que mais venderam na comunidade</h2><p class="sub">Toque para assistir e se inspirar. Todos de creators L'Amazonie</p><div class="rail">${top.map((v,i)=>`<article>${vidEl(v,i===0?'Mais vendeu':v.ped+' pedidos')}<h3>${kindLbl(v)} de ${dm(v.t)}</h3><p>${v.ped} ${pl(v.ped,'pedido','pedidos')} nas 48 horas seguintes.</p></article>`).join('')}</div><p class="note">Assista os primeiros segundos de cada um: é ali que a pessoa decide se para ou se passa.</p></section>
+  ${hoursBlock(M.hours,false)}
+  <section><h2>Sua primeira semana</h2><p class="sub">Quatro passos simples para a primeira venda</p><ol class="steps">
+   <li><div><b>Poste um story com o produto na mão</b><span>Mostre o sérum chegando ou sendo aplicado, com o cupom ${esc(cup)} escrito na tela.</span></div></li>
+   <li><div><b>Conte da sua sobrancelha</b><span>Fale para a câmera, do seu jeito: como ela é e por que você está usando. História de verdade vende mais.</span></div></li>
+   <li><div><b>Repita o cupom na hora certa</b><span>${(()=>{const p=peakTxt(M.hours);return p?`${p.share}% das compras acontecem entre ${p.from}h e ${p.to}h. Um lembrete nessa faixa ajuda.`:'Um lembrete curto do cupom no meio do dia ajuda.'})()}</span></div></li>
+   <li><div><b>Marque ${handle} em todo post</b><span>É assim que a gente encontra o seu vídeo e traz os números dele para este relatório.</span></div></li>
+  </ol></section>
+  <section class="end"><h2>A gente quer ver você vendendo.</h2><p>Na próxima segunda chega o seu primeiro relatório com números. Seu cupom:</p><div class="coupon">${esc(cup)}</div></section>
+  <footer>Dados: Inbazz (vendas com cupom e publicações da comunidade L'Amazonie). Período de ${period}/2026. "Pedidos em 48 h" conta as compras com o cupom da creator nas 48 horas depois do post. Relatório feito pela L'Amazonie só para você.</footer>`;
+} else {
+  const up=pct(per.rec,avg.rec),posts=C.posts.reels+C.posts.stories;
+  let h1,lead;
+  if(per.ped>0){h1=`${esc(C.first)}, ${per.ped} ${pl(per.ped,'pedido','pedidos')} e ${brl(per.rec)} em vendas.`;
+    lead=up===null?`Sua semana com o cupom ${esc(cup)}. Abaixo: o que deu certo, seus vídeos que mais vendem e o plano para a próxima.`:(up>=0?`Sua semana ficou <b>${up}% acima da sua média</b>. Abaixo: o que deu certo, seus vídeos que mais vendem e o plano para a próxima.`:`Sua média é ${brl(avg.rec)} por semana. Abaixo: o que deu certo, seus vídeos que mais vendem e como voltar para cima.`)}
+  else if(posts>0){h1=`${esc(C.first)}, você postou. Agora é virar venda.`;lead=`Foram ${posts} ${pl(posts,'post','posts')} com a L'Amazonie e nenhum pedido com o cupom ${esc(cup)} no período. Abaixo, o que já funcionou para você e o plano para a próxima semana.`}
+  else {h1=`${esc(C.first)}, bora voltar a vender?`;lead=`Neste período não teve post nem pedido com o cupom ${esc(cup)}. Abaixo, os seus vídeos que já venderam e um plano simples para a próxima semana.`}
+  const k=(l,n,d)=>`<div class="kpi"><div class="l">${l}</div><div class="num">${n}</div><div class="d">${d}</div></div>`;
+  const tk=per.ped?per.rec/per.ped:0;
+  H.innerHTML=`<img class="logo" src="/semana/brand/logo-creme.png" alt="L'Amazonie"><p class="when">Seu relatório da semana · ${period}</p><h1>${h1}</h1><p class="lead">${lead}</p><div class="kpis">
+   ${k('Vendas com seu cupom',brl(per.rec),'período anterior: '+brl(C.prev.rec))}
+   ${k('Pedidos',per.ped,avg.weeks?'sua média: '+String(avg.ped).replace('.',',')+' por semana':'')}
+   ${k('Sua comissão',brl(per.com,true),avg.weeks?'sua média: '+brl(avg.com):'')}
+   ${k('Valor médio do pedido',per.ped?brl(tk):'–',avg.tk?'seu normal: '+brl(avg.tk):'')}</div>`;
+  const dmax=Math.max(...C.days.map(d=>d.rec),1);
+  const dayNote=(()=>{const bd=C.days.reduce((a,b)=>b.rec>a.rec?b:a);const pd=C.days.filter(d=>d.reels+d.stories>0);
+    if(!per.ped&&!pd.length)return 'Sem posts e sem pedidos nestes dias. Um story com o cupom já coloca você de volta no jogo.';
+    if(!per.ped)return `Você postou em ${pd.length} ${pl(pd.length,'dia','dias')}, mas a venda ainda não veio. Veja abaixo o formato que já vendeu para você.`;
+    return `Seu melhor dia foi <b>${DW[dt(bd.d).getUTCDay()].toLowerCase()}, ${dm(bd.d)}</b>, com ${bd.ped} ${pl(bd.ped,'pedido','pedidos')} (${brl(bd.rec)}).`+(pd.length?` Você postou em ${pd.length} ${pl(pd.length,'dia','dias')}.`:'');})();
+  let html=`<section><h2>${per.ped?'Seu período dia a dia':'Seu período dia a dia'}</h2><p class="sub">Vendas com o cupom ${esc(cup)} em cada dia, em reais. As etiquetas mostram os dias em que você postou</p>
+   <div class="days">${C.days.map((d,i)=>`<div class="col">${d.rec?`<div class="v">${Math.round(d.rec).toLocaleString('pt-BR')}</div>`:''}<div class="bar${d.rec?'':' z'}" style="height:${d.rec?Math.max(4,d.rec/dmax*70):2}%;animation-delay:${i*40}ms"></div></div>`).join('')}</div>
+   <div class="xl">${C.days.map(d=>`<div><b>${DW[dt(d.d).getUTCDay()]}</b>${dm(d.d)}${d.reels?'<br><span class="dot">Reels</span>':''}${d.stories?'<br><span class="dot">'+d.stories+' story'+(d.stories>1?'s':'')+'</span>':''}</div>`).join('')}</div>
+   <p class="note">${dayNote}</p></section>`;
+  // semanas
+  const W=[...C.weeks].reverse();const wmax=Math.max(...W.map(w=>w.rec),1);const hist=C.weeks.filter(w=>!w.now);
+  const best=hist.length?hist.reduce((a,b)=>b.rec>a.rec?b:a):null;const bestId=best&&best.rec>0?best.s:null;
+  const wl=w=>{const s=dt(w.s),e=dt(w.e);return s.getUTCMonth()===e.getUTCMonth()?`${s.getUTCDate()} a ${dm(w.e)}`:`${dm(w.s)} a ${dm(w.e)}`};
+  const checks=[];
+  if(per.ped>0&&C.prev.ped<per.ped)checks.push(['Vendeu mais que no período anterior',`Foram ${per.ped} ${pl(per.ped,'pedido','pedidos')}, contra ${C.prev.ped} antes.`]);
+  if(per.ped>0&&up!==null&&up>=0)checks.push(['Ficou acima da sua média',`${brl(per.rec)} no período, contra ${brl(avg.rec)} na sua semana média.`]);
+  if(posts>0)checks.push(['Postou com a L\'Amazonie',`${C.posts.stories?C.posts.stories+' '+pl(C.posts.stories,'story','stories'):''}${C.posts.stories&&C.posts.reels?' e ':''}${C.posts.reels?C.posts.reels+' '+pl(C.posts.reels,'Reels','Reels'):''} no período. Quem aparece vende.`]);
+  const sd=C.days.filter(d=>d.ped>0).length;if(sd>=2)checks.push(['Vendeu em vários dias',`Teve pedido em ${sd} dias diferentes, não só num pico.`]);
+  if(per.itens3>0)checks.push(['Suas clientes levaram combos',`${per.itens3} ${pl(per.itens3,'pedido teve','pedidos tiveram')} 3 itens ou mais.`]);
+  if(per.ped&&avg.tk&&tk>avg.tk*1.03)checks.push(['Pedido maior que o seu normal',`Valor médio de ${brl(tk)}, acima do seu normal (${brl(avg.tk)}).`]);
+  if(C.week_vid&&C.week_vid.ped>0)checks.push(['Seu post virou venda',`${C.week_vid.ped} ${pl(C.week_vid.ped,'pedido','pedidos')} nas 48 horas depois do ${kindLbl(C.week_vid).toLowerCase()} de ${dm(C.week_vid.t)}.`]);
+  const histSec=`<section><h2>Sua semana no seu histórico</h2><p class="sub">Vendas com o seu cupom em cada semana, de segunda a domingo. A mais recente em cima</p>
+   <div class="wk" id="wk" style="--avg:${avg.rec/wmax*100}%">${W.map(w=>{const cl=w.now?'now':(w.s===bestId?'best':'');return `<div class="lab ${cl}">${wl(w)}${w.now?'<small>esta semana</small>':w.s===bestId?'<small>sua melhor</small>':''}</div><div class="trk ${cl}"><i style="width:${w.rec/wmax*100}%"></i></div><div class="val ${cl}">${brl(w.rec)}<small>${w.ped} ${pl(w.ped,'pedido','pedidos')}</small></div>`}).join('')}</div>
+   <div class="legend"><span><i style="background:var(--on)"></i>Esta semana</span>${bestId?'<span><i style="background:var(--goldf)"></i>Sua melhor semana</span>':''}${avg.weeks?`<span><i style="border-left:2px dashed var(--mut);width:2px;height:14px;border-radius:0"></i>Sua média: ${brl(avg.rec)} por semana</span>`:''}</div>
+   <p class="note">Esta edição tem 8 dias (segunda 7/12 a segunda 14/12). Daqui para a frente, toda semana vai de segunda a domingo.</p></section>`;
+  const checkSec=checks.length?`<section><h2>O que você fez certo</h2><p class="sub">Continue fazendo</p><ul class="checks">${checks.slice(0,4).map(c=>`<li><div class="ck" aria-hidden="true">✓</div><div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div></li>`).join('')}</ul></section>`:'';
+  html+=checkSec?`<div class="grid2">${histSec}${checkSec}</div>`:histSec;
+  if(C.week_vid){const v=C.week_vid;html+=`<section><h2>Seu vídeo da semana</h2><p class="sub">Toque para assistir. Baixe para repostar ou usar de base</p><div class="feat">${vidEl(v,'Esta semana')}<div><h3 style="font-size:22px;margin:0">${kindLbl(v)} de ${DW[dt(v.t).getUTCDay()].toLowerCase()}, ${dm(v.t)}</h3><p class="sub" style="margin:4px 0 0">Postado às ${hm(v.t)}</p><div class="stats"><div><span class="num">${v.ped}</span>${pl(v.ped,'pedido','pedidos')} em 48 h</div><div><span class="num">${brl(v.rec)}</span>em vendas</div>${v.kind==='reel'&&v.views?`<div><span class="num">${v.views.toLocaleString('pt-BR')}</span>visualizações</div>`:''}</div>${dlBtn(v)}</div></div></section>`}
+  const ch=C.champs.filter(v=>!C.week_vid||v.id!==C.week_vid.id||C.champs.length===1);
+  if(ch.length)html+=`<section><h2>Seus vídeos campeões</h2><p class="sub">Os seus posts que mais venderam desde setembro</p><div class="rail">${ch.map((v,i)=>`<article>${vidEl(v,i===0?'Mais vendeu':v.ped+' pedidos')}<h3>${kindLbl(v)} de ${dm(v.t)}</h3><div class="mini"><span><b>${v.ped}</b> ${pl(v.ped,'pedido','pedidos')} em 48 h</span><span><b>${brl(v.rec)}</b></span></div>${dlBtn(v)}</article>`).join('')}</div></section>`;
+  html+=hoursBlock(C.n_orders>=8?C.hours:M.hours,C.n_orders>=8);
+  const pk=peakTxt(C.n_orders>=8?C.hours:M.hours);
+  const champ=C.champs[0];
+  const steps=[];
+  if(C.ppv>0)steps.push([posts>=3?'Mantenha o ritmo de posts':'Poste mais vezes com a L\'Amazonie',`Desde setembro, cada post seu foi seguido, em média, de ${String(C.ppv).replace('.',',')} ${pl(C.ppv,'pedido','pedidos')} nas 48 horas seguintes. Cada post a mais é mais uma chance dessas.`]);
+  else steps.push(['Volte a postar com a L\'Amazonie',`Na comunidade, a maioria das vendas com cupom acontece nas 48 horas depois de um post. Sem post, a venda some.`]);
+  if(champ)steps.push([`Repita o formato do seu ${kindLbl(champ).toLowerCase()} campeão`,`O de ${dm(champ.t)} trouxe ${champ.ped} ${pl(champ.ped,'pedido','pedidos')}. Assista de novo e grave um parecido, com um começo diferente.`]);
+  else steps.push(['Conte da sua sobrancelha para a câmera','Fale do seu jeito: como ela é e por que você está usando. História de verdade vende mais que só mostrar o produto.']);
+  steps.push(['Lembre do cupom na hora certa',pk?`${pk.share}% das compras acontecem entre ${pk.from}h e ${pk.to}h. Um story curto com o cupom ${cup} nessa faixa ajuda.`:`Um story curto com o cupom ${cup} no meio do dia ajuda.`]);
+  steps.push([`Cupom na tela e ${handle} marcado`,'Cupom escrito fica fácil de copiar. E a marcação é como a gente acha o seu vídeo para este relatório.']);
+  html+=`<section><h2>Para a próxima semana</h2><p class="sub">Quatro passos, do mais importante para o menos</p><ol class="steps">${steps.map(s=>`<li><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></li>`).join('')}</ol></section>`;
+  const endH=per.ped>0?(up!==null&&up>=0?`Semana boa, ${esc(C.first)}. Bora repetir.`:`Cada post seu é uma chance de venda, ${esc(C.first)}.`):`A próxima venda está a um post de distância.`;
+  html+=`<section class="end"><h2>${endH}</h2><p>${C.total_ped?`Desde setembro foram ${C.total_ped} ${pl(C.total_ped,'pedido','pedidos')} com o seu cupom.`:'Seu cupom está pronto para a primeira venda.'} Seu cupom:</p><div class="coupon">${esc(cup)}</div></section>
+  <footer>Dados: Inbazz (vendas com o cupom ${esc(cup)} e publicações marcando a L'Amazonie). Período de segunda 7/12 a segunda 14/12/2026, comparado com os 8 dias anteriores (29/11 a 6/12). "Pedidos em 48 h" conta as compras com o seu cupom nas 48 horas depois do post; quando há dois posts seguidos, o pedido conta só para o mais recente. Comissão registrada na Inbazz. Relatório feito pela L'Amazonie só para você.</footer>`;
+  Mn.innerHTML=html;
+}
+document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true);
+}
+</script></body></html>
