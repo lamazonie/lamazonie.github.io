@@ -100,6 +100,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .segs i.on{background:#0c3321}
 .segs b{font-size:.7rem;font-weight:600;color:#5a695f}
 .award{border:1px solid #dfe3d6;border-radius:18px;background:#fff;padding:14px 12px;text-align:center}
+.award{display:grid;place-items:center;min-height:74px}
+.award img{max-width:70%;max-height:44px;display:block}
 .award b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:1.35rem;font-weight:600;color:#0c3321}
 .award span{font-size:.75rem;color:#5a695f}
 .prod{height:190px;border-radius:18px;overflow:hidden;background:#ececec}
@@ -314,8 +316,8 @@ function corpo(t){
    <div class="note">Nota 4,9 das nossas clientes</div>
    <hr>
    <div class="note">Marca reconhecida por</div>
-   <div class="award"><b>Vogue</b></div>
-   <div class="award"><b>Atualidade Cosmética</b></div></div>
+   <div class="award"><img src="img/logo-vogue.png" alt="Vogue"></div>
+   <div class="award"><img src="img/logo-atualidade.png" alt="Atualidade Cosmética"></div></div>
    <button class="cta" data-go="1">Continuar</button>`;
  }
  if(t.k==='c7'){
@@ -345,7 +347,7 @@ function corpo(t){
   <div class="sec">Sua rotina</div>
   <div class="card"><b>Manhã e noite</b><br>Aplique o sérum na sobrancelha limpa, todos os dias.</div>
   <div class="sec">Reconhecimento</div>
-  <div class="res2"><div class="award"><b>Vogue</b></div><div class="award"><b>Atualidade Cosmética</b></div></div>
+  <div class="res2"><div class="award"><img src="img/logo-vogue.png" alt="Vogue"></div><div class="award"><img src="img/logo-atualidade.png" alt="Atualidade Cosmética"></div></div>
   <div class="sec">Vem junto com o seu kit</div>
   <div class="tl"><span><b>5</b>e-books</span><span><b>15%</b>de cashback</span><span><b>60 dias</b>de garantia</span></div>
   <div class="stick"><span><small>${k.n}</small><b>R$ ${k.p}</b></span><a class="cta" href="${URLP}">comprar</a></div>`;
