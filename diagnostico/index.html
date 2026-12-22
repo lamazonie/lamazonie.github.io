@@ -163,6 +163,33 @@ a.cta{display:block;text-align:center;text-decoration:none}
 .cta:active{transform:scale(.97)}
 @media (prefers-reduced-motion:no-preference){.sbody.in{animation:entra .32s ease-out both}}
 @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.top{background:#0c3321;display:grid;place-items:center;padding:12px 16px;border-top:1px solid rgba(250,247,240,.12)}
+.top img{height:26px;width:auto;display:block}
+.nm,#nome{text-transform:capitalize}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.inp{width:100%;border:1px solid #dfe3d6;border-radius:18px;background:#fff;padding:22px 14px;font:600 1.5rem var(--body);text-align:center;color:#000}
+.inp:focus{outline:none;border-color:#0c3321;box-shadow:0 0 0 4px rgba(12,51,33,.12)}
+.inpw{display:flex;align-items:baseline;justify-content:center;gap:8px;border:1px solid #dfe3d6;border-radius:18px;background:#fff;padding:0 14px}
+.inpw .inp{border:0;box-shadow:none;width:3.2ch;padding:22px 0;font-size:2.4rem;box-sizing:content-box}
+.inpw span{color:#5a695f}
+.inpw:focus-within{border-color:#0c3321;box-shadow:0 0 0 4px rgba(12,51,33,.12)}
+.fb{min-height:74px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.fb b{font-size:1.25rem;color:#0c3321}.fb span{font-size:.85rem;color:#5a695f}.fb svg{margin-top:8px}
+.proof{border-top:1px solid #dfe3d6;padding-top:16px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.proof .stars{color:#0c3321;letter-spacing:.2em}.proof b{font-size:.95rem}.proof span{font-size:.8rem;color:#5a695f}
+.tube{width:120px;height:auto;margin:0 auto;display:block}
+.load{text-align:left}.load ul{text-align:left;font-size:1rem}
+.load li{padding:5px 0}.load li::before{content:"✓  ";font-weight:700}
+.scr{position:relative;border-radius:18px;overflow:hidden;border:1px dashed #0c3321;background:#fff;aspect-ratio:64/22}
+.scr canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.cup{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.cup small{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#5a695f}.cup b{font-size:1.3rem;letter-spacing:.06em;color:#0c3321}.cup span{font-size:.8rem;color:#5a695f}
+.lnk{background:none;border:0;color:#5a695f;font-size:.8rem;text-decoration:underline;align-self:center}
+@media (prefers-reduced-motion:no-preference){.liq{animation:sobe 3.2s ease-out both}.wv{animation:onda 1.1s linear infinite}}
+@media (prefers-reduced-motion:reduce){.liq{transform:translateY(96px)}}
+@keyframes sobe{from{transform:translateY(252px)}to{transform:translateY(96px)}}
+@keyframes onda{to{transform:translateX(40px)}}
 </style>
 </head>
 <body>
@@ -224,6 +251,7 @@ const T=[
   porque:'A causa é o que mais separa as clientes na pesquisa. As alternativas estão na ordem de frequência.',
   dt:'Causa principal das falhas, segundo as clientes',d:[['Excesso de pinça',37],['Genética, fios ralos',22],['Estresse, pós-parto, menopausa',21],['Micro desbotada',10],['Pós-remoção de micro',5]],
   ref:'A Frøya faz a mesma coisa na terceira pergunta, com estresse, pós-parto e menopausa como alternativas.'},
+ {k:'nm',curto:'Nome',apoio:1},
  {k:'v3',curto:'Você não está sozinha',tag:'Tela 3 · Validação, sem pergunta',h:'Prova real, logo no começo',apoio:1,
   faz:'Mostra um antes e depois real de uma cliente com o mesmo incômodo que ela marcou na primeira pergunta. Abaixo, quantas clientes chegaram pelo mesmo motivo que ela marcou na segunda.',
   porque:'O antes e depois foi o segundo elemento que mais fisgou as clientes nos anúncios. O Guia de Embaixadoras já orienta que a prova venha de alguém com a mesma causa.',
@@ -234,6 +262,7 @@ const T=[
   faz:'Mede o quanto a cliente já se conformou. A resposta entra no resumo da página de resultado.',
   porque:'Esta pergunta não tem dado próprio na pesquisa. Ela vem da referência da Frøya, que pergunta quando a mudança foi notada.',
   ref:'Frøya: segunda pergunta do funil.'},
+ {k:'id',curto:'Idade',apoio:1},
  {k:'ph',curto:'Hoje',tag:'x · Pergunta',h:'Como ela lida com a falha no dia a dia',q:'Como você lida com isso hoje?',v:[ic(I.lapis),ic(I.sair),ic(I.agulha),ic(I.nada)],
   ops:['Preencho com lápis ou sombra todo dia','Só preencho quando vou sair','Tenho micropigmentação','Não faço nada, mas me incomoda'],
   faz:'Pergunta de hábito, fácil de responder. Mostra o quanto a falha pesa na rotina e entra no resumo do resultado.',
@@ -288,12 +317,16 @@ const URLP='https://www.lamazonie.com.br/products/serum-fortalecedor-de-sobrance
 let st={i:0,a:{}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const NM=()=>st.nome?`<span class="nm">${esc(st.nome)}</span>`:'';
+function tituloQ(t){return st.nome&&['p3','ph','pm','pc'].includes(t.k)?`${NM()}, ${esc(t.q[0].toLowerCase()+t.q.slice(1))}`:esc(t.q)}
+const escA=s=>esc(s).replace(/"/g,'&quot;');
+const PROVA=`<div class="proof"><div class="stars">★★★★★</div><b>mais de 100 mil mulheres transformadas</b><span>nota 4,9 das nossas clientes</span></div>`;
 function perfil(){return PERFIS[MAPA[st.a.p2]??6]||PERFIS.geral}
 function corpo(t){
  const p=perfil();
  if(t.q){
   const sel=st.a[t.k];const n=T.filter(x=>x.q).indexOf(t)+1;
-  let h=`<div class="kick">Pergunta ${n} de ${T.filter(x=>x.q).length}${n>6?' · quase lá':''}</div><h3>${esc(t.q)}</h3>`;
+  let h=`<div class="kick">Pergunta ${n} de ${T.filter(x=>x.q).length}${n>6?' · quase lá':''}</div><h3>${tituloQ(t)}</h3>`;
   if(t.multi)h+='<div class="hint">Marque todas que já tentou</div>';
   const g2=t.v&&String(t.v[0]).includes('<img');
   h+=`<div class="ops${g2?' g2':''}">`;
@@ -309,12 +342,26 @@ function corpo(t){
    (p.n?`<div class="card"><b>${p.n}</b> clientes nossas chegaram aqui pelo mesmo motivo que você.</div>`:`<div class="card">O sérum tem nota <b>4,9</b> em 314 avaliações de clientes.</div>`)+`
    <button class="cta" data-go="1">Continuar</button>`;
  }
+ if(t.k==='nm'){
+  return `<h3>como podemos te chamar?</h3><div class="note">Vai aparecer no seu diagnóstico.</div>
+   <label class="sr" for="nome">Seu nome</label><input class="inp" id="nome" maxlength="20" autocomplete="given-name" placeholder="Seu nome" value="${escA(st.nome||'')}">
+   <div class="fb" id="fb" aria-live="polite"></div>${PROVA}
+   <button class="cta" data-go="1" id="go" disabled>continuar</button>`;
+ }
+ if(t.k==='id'){
+  return `<h3>${st.nome?NM()+', quantos':'quantos'} anos você tem?</h3>
+   <label class="sr" for="idade">Sua idade</label><div class="inpw"><input class="inp num" id="idade" inputmode="numeric" maxlength="2" placeholder="00" value="${escA(st.idade||'')}"><span>anos</span></div>
+   <div class="fb" id="fb" aria-live="polite"></div>
+   <button class="cta" data-go="1" id="go" disabled>continuar</button>`;
+ }
  if(t.k==='ld'){
-  return `<div class="load"><div class="prod spin"><img src="img/serum.jpg" alt=""></div>
-   <h3>montando seu tratamento</h3>
-   <div class="lbar"><i></i></div>
-   <ul><li style="animation-delay:.3s">respostas analisadas</li><li style="animation-delay:1.2s">causa identificada</li><li style="animation-delay:2.1s">tratamento montado</li></ul></div>
-   <button class="cta" data-go="1">Ver meu plano</button>`;
+  return `<div class="load">
+   <svg class="tube" viewBox="0 0 120 262" aria-hidden="true"><defs><clipPath id="tb"><rect x="37" y="94" width="46" height="156" rx="9"/></clipPath></defs>
+    <rect x="42" y="12" width="36" height="82" rx="5" fill="#d8c08a" stroke="#0c3321" stroke-width="2.5"/>
+    <g clip-path="url(#tb)"><g class="liq"><path class="wv" d="M-60 0q10-9 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0V220H-60Z" fill="#2c7a53"/></g></g>
+    <rect x="37" y="94" width="46" height="156" rx="9" fill="none" stroke="#0c3321" stroke-width="2.5"/></svg>
+   <h3>${st.nome?NM()+', estamos':'estamos'} preparando o seu tratamento…</h3>
+   <ul><li style="animation-delay:.3s">Analisando suas respostas</li><li style="animation-delay:1.3s">Identificando a causa</li><li style="animation-delay:2.3s">Montando o seu tratamento</li></ul></div>`;
  }
  if(t.k==='m9'){
   return `<div class="press"><div class="stars">★★★★★</div>
@@ -334,11 +381,13 @@ function corpo(t){
    <button class="cta" data-go="1">Ver meu plano</button>`;
  }
  const tit=TITULOS[st.a.p5??0];
- const inc=T[0].ops[st.a.p1??0],cau=T[1].ops[st.a.p2??6],tem=T[3].ops[st.a.p3??1];
+ const F=k=>T.find(x=>x.k===k);const inc=F('p1').ops[st.a.p1??0],cau=F('p2').ops[st.a.p2??6],tem=F('p3').ops[st.a.p3??1];
  const K=KITS,ks=st.kit??0,k=K[ks];
- return `<div class="kick">Seu diagnóstico está pronto</div><h3>${esc(tit)}</h3>
+ return `<div class="kick">${st.nome?NM()+", seu":"Seu"} diagnóstico está pronto</div><h3>${esc(tit)}</h3>
   <div class="prod"><img src="img/serum.jpg" alt="Sérum L'Amazonie com a embalagem"></div>
   <div class="rate"><b>4,9</b> ★★★★★ <span>mais de 100 mil mulheres transformadas</span></div>
+  <div class="scr"><div class="cup"><small>presente</small><b>CUPOM A DEFINIR</b><span>desconto a definir</span></div>${st.raspou?'':'<canvas id="rasp" width="640" height="220" aria-label="Raspe para revelar seu presente"></canvas>'}</div>
+  ${st.raspou?'':'<button class="lnk" data-rev="1">revelar sem raspar</button>'}
   <div class="note" style="text-align:center">Criamos 3 opções de tratamento para você</div>
   ${K.map((x,j)=>`<button class="kitc${j===ks?' on':''}" data-kit="${j}">${x.tag?`<span class="bdg">${x.tag}</span>`:''}<span class="kn"><b>${x.n}</b><small>${x.d}</small></span><span class="kp"><b>R$ ${x.p}</b><small>${x.u}</small></span></button>`).join('')}
   <a class="cta" href="${URLP}">comprar ${k.c}</a>
@@ -347,7 +396,7 @@ function corpo(t){
   ${baImg()}
   <div class="res2"><figure><img src="img/ba-falha.jpg" alt="" loading="lazy"><figcaption>Falhas · 30 dias</figcaption></figure><figure><img src="img/ba-fios.jpg" alt="" loading="lazy"><figcaption>Fios ralos · 60 dias</figcaption></figure></div>
   <div class="sec">Seu tratamento foi pensado para</div>
-  <div class="card"><b>Incômodo:</b> ${esc(inc)}<br><b>Causa:</b> ${esc(cau)}<br><b>Hoje:</b> ${esc(T.find(x=>x.k==='ph').ops[st.a.ph??0])}<br><b>Há quanto tempo:</b> ${esc(tem)}</div>
+  <div class="card"><b>Incômodo:</b> ${esc(inc)}<br><b>Causa:</b> ${esc(cau)}<br><b>Hoje:</b> ${esc(T.find(x=>x.k==='ph').ops[st.a.ph??0])}<br><b>Há quanto tempo:</b> ${esc(tem)}${st.idade?`<br><b>Idade:</b> ${esc(st.idade)} anos`:''}</div>
   <div class="sec">O que esperar</div>
   <div class="tl"><span><b>Semana 2</b>primeiros fios</span><span><b>Dia 30</b>falhas fechando</span><span><b>Dia 60</b>sem preencher</span></div>
   <div class="sec">Sua rotina</div>
@@ -361,13 +410,16 @@ function corpo(t){
 function render(){
  const t=T[st.i];
  document.querySelector('#screen').innerHTML=`<div class="band">diagnóstico da sobrancelha · 90 segundos</div>
+  <header class="top"><img src="img/logo.png" alt="L'Amazonie"></header>
   <div class="segs"><div>${T.map((x,j)=>`<i class="${j<=st.i?'on':''}"></i>`).join('')}</div><b>${st.i+1}/${T.length}</b></div>
   ${st.i?'<button class="back" data-nav="-1">Voltar</button>':''}
   <div class="sbody${window._li!==st.i?' in':''}">${corpo(t)}</div>`;
  window._li=st.i;
  window.scrollTo(0,0);
  clearTimeout(window._ld);
- if(t.k==='ld')window._ld=setTimeout(()=>{if(T[st.i].k==='ld')ir(st.i+1)},3300);
+ if(t.k==='ld')window._ld=setTimeout(()=>{if(T[st.i].k==='ld')ir(st.i+1)},3600);
+ if(t.k==='nm'||t.k==='id')campo();
+ if(t.k==='r8'&&!st.raspou)raspadinha();
 }
 function ir(i){st.i=Math.max(0,Math.min(T.length-1,i));render()}
 document.addEventListener('click',e=>{
@@ -375,6 +427,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.s!==undefined)return ir(+b.dataset.s);
  if(b.dataset.nav)return ir(st.i+ +b.dataset.nav);
  if(b.dataset.go)return ir(st.i+1);
+ if(b.dataset.rev){st.raspou=1;return render()}
  if(b.dataset.kit!==undefined){st.kit=+b.dataset.kit;return render()}
  if(b.dataset.o!==undefined){const t=T[st.i],j=+b.dataset.o;
   if(t.multi){let s=new Set(st.a[t.k]||[]);
@@ -382,6 +435,29 @@ document.addEventListener('click',e=>{
    st.a[t.k]=[...s];render()}
   else{st.a[t.k]=j;b.classList.add('on');setTimeout(()=>ir(st.i+1),200)}}
 });
+function campo(){
+ const n=document.querySelector('#nome'),d=document.querySelector('#idade'),fb=document.querySelector('#fb'),go=document.querySelector('#go');
+ const up=()=>{
+  if(n){st.nome=n.value.trim().replace(/\s+/g,' ');const ok=st.nome.length>=2;go.disabled=!ok;
+   fb.innerHTML=ok?`<b>Prazer, <span class="nm">${esc(st.nome)}</span>!</b><span>Você está no lugar certo.</span>`:''}
+  if(d){d.value=d.value.replace(/\D/g,'');st.idade=d.value;const v=+d.value,ok=v>=15&&v<=99;go.disabled=!ok;
+   fb.innerHTML=ok?`<b>${v} anos!</b><span>Anotado. Vamos considerar isso no seu plano.</span><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="#0c3321" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12.5l2.5 2.5 4.5-5"/></svg>`:(d.value.length===2?'<span>Digite uma idade entre 15 e 99.</span>':'')}
+ };
+ (n||d).addEventListener('input',up);(n||d).addEventListener('keydown',e=>{if(e.key==='Enter'&&!go.disabled)ir(st.i+1)});up();
+}
+function raspadinha(){
+ const c=document.querySelector('#rasp');if(!c)return;const x=c.getContext('2d');
+ x.fillStyle='#0c3321';x.fillRect(0,0,c.width,c.height);
+ x.fillStyle='#faf7f0';x.font='600 34px Figtree,system-ui,sans-serif';x.textAlign='center';x.fillText('seu presente está aqui',c.width/2,96);
+ x.font='500 26px Figtree,system-ui,sans-serif';x.fillText('raspe com o dedo',c.width/2,142);
+ x.globalCompositeOperation='destination-out';let down=false,n=0;
+ const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+ const risca=e=>{if(!down)return;const[px,py]=pt(e);x.beginPath();x.arc(px,py,46,0,7);x.fill();
+  if(++n%8===0){const d=x.getImageData(0,0,c.width,c.height).data;let z=0;for(let i=3;i<d.length;i+=64)if(d[i]===0)z++;
+   if(z/(d.length/64)>.5){st.raspou=1;render()}}};
+ c.addEventListener('pointerdown',e=>{down=true;c.setPointerCapture(e.pointerId);risca(e)});
+ c.addEventListener('pointermove',risca);c.addEventListener('pointerup',()=>down=false);c.addEventListener('pointercancel',()=>down=false);
+}
 render();</script>
 </body>
 </html>
