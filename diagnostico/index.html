@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Diagnóstico da Sobrancelha | L'Amazonie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* Plano: verde de floresta como tinta, dourado da embalagem como acento. Celular simulado à esquerda, explicação à direita. */
+:root{--bg:#f3f5ef;--surface:#ffffff;--ink:#14231b;--muted:#5a695f;--forest:#1e4a36;--forest-soft:#e2ece4;--gold:#a97a1f;--gold-soft:#f4ead2;--line:#d7dfd6;--good:#1f7a4d;--mid:#a97a1f;--bad:#b3432f;--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Figtree","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1713;--surface:#18231d;--ink:#e9efe9;--muted:#9bab9f;--forest:#8fcfa9;--forest-soft:#1f3327;--gold:#e0b65a;--gold-soft:#33290f;--line:#2b3a31;--good:#6fd29c;--mid:#e0b65a;--bad:#f08a75}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1713;--surface:#18231d;--ink:#e9efe9;--muted:#9bab9f;--forest:#8fcfa9;--forest-soft:#1f3327;--gold:#e0b65a;--gold-soft:#33290f;--line:#2b3a31;--good:#6fd29c;--mid:#e0b65a;--bad:#f08a75}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:36px 0}
+h2{font-size:1.7rem;margin-bottom:8px}
+.lead{color:var(--muted);max-width:65ch;margin:0 0 22px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.steps{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px}
+.step{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.9rem;white-space:nowrap}
+.step small{color:var(--muted);font-weight:500;margin-right:6px}
+.step[aria-current="true"]{background:var(--forest);border-color:var(--forest);color:var(--bg)}
+.step[aria-current="true"] small{color:inherit;opacity:.8}
+.sim{display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:start}
+@media (max-width:820px){.sim{grid-template-columns:1fr}}
+.phone{background:#101a15;border-radius:34px;padding:12px;max-width:340px;margin:0 auto;width:100%}
+.screen{background:#fbfaf6;color:#14231b;border-radius:24px;min-height:590px;display:flex;flex-direction:column;overflow:hidden}
+.band{background:#1e4a36;color:#f4ead2;font-size:.72rem;font-weight:600;text-align:center;padding:7px 10px}
+.bar{height:5px;background:#e3e7df;margin:12px 16px 0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:#a97a1f;border-radius:9px;transition:width .3s}
+.back{background:none;border:0;color:#5a695f;font-size:.8rem;padding:8px 16px 0;text-align:left}
+.sbody{padding:10px 16px 14px;flex:1;display:flex;flex-direction:column;gap:9px}
+.sbody .kick{font-size:.72rem;font-weight:700;color:#a97a1f;text-transform:uppercase;letter-spacing:.05em}
+.sbody h3{font-size:1.12rem;color:#14231b}
+.hint{font-size:.78rem;color:#5a695f;margin:-4px 0 2px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1.5px solid #d7dfd6;border-radius:12px;padding:9px 11px;font-size:.9rem;font-weight:500;color:#14231b}
+.opt:hover{border-color:#1e4a36}
+.opt.on{border-color:#1e4a36;background:#e2ece4}
+.ph{flex:0 0 58px;height:40px;border-radius:9px;background:#f4ead2;color:#1e4a36;display:grid;place-items:center;padding:3px}
+.ph svg{width:100%;height:100%}
+.ph:has(img){flex-basis:84px;height:60px;padding:0;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.opt.on .ph{background:#fff}
+.cta{background:#1e4a36;color:#fff;border:0;border-radius:12px;padding:12px;font-weight:700;font-size:.95rem;margin-top:auto}
+.cta:disabled{opacity:.4;cursor:not-allowed}
+.card{background:#fff;border:1px solid #d7dfd6;border-radius:12px;padding:10px 12px;font-size:.85rem}
+.big{font-family:var(--display);font-size:2rem;color:#1e4a36;line-height:1}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ba div{border-radius:10px;background:#f4ead2;color:#1e4a36;padding:6px 8px;display:flex;flex-direction:column;gap:2px}
+.ba small{font-size:.62rem;font-weight:700;letter-spacing:.06em;color:#5a695f}
+.ba svg{width:100%;height:auto}
+.real{width:100%;border-radius:10px;display:block}
+.kit{border:2px solid #a97a1f;background:#f4ead2}
+.kit b{font-size:1rem}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:.72rem;text-align:center}
+.tl span{background:#e2ece4;border-radius:8px;padding:6px 4px}
+.tl b{display:block;color:#1e4a36}
+.note{font-size:.68rem;color:#5a695f}
+.why{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.why .tag{display:inline-block;background:var(--forest-soft);color:var(--forest);font-weight:700;font-size:.78rem;border-radius:999px;padding:4px 10px;margin-bottom:10px}
+.why h3{font-size:1.35rem;margin-bottom:14px}
+.blk{margin-bottom:16px}
+.blk h4{margin:0 0 4px;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--gold)}
+.blk p{margin:0;max-width:62ch}
+.chart{display:grid;gap:7px;margin-top:8px}
+.row{display:grid;grid-template-columns:minmax(120px,210px) 1fr 44px;gap:10px;align-items:center;font-size:.9rem}
+.track{background:var(--forest-soft);border-radius:6px;height:14px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--forest);border-radius:6px}
+.row b{font-variant-numeric:tabular-nums;text-align:right}
+.src{font-size:.8rem;color:var(--muted);margin-top:6px}
+.draft{font-size:.8rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;margin-top:6px}
+
+/* Visual do site lamazonie.com.br aplicado ao celular: fundo creme, verde #0C3321, vinho #5E1422, dourado, botões em pílula, títulos em minúsculas */
+.screen{background:#faf7f0;color:#000}
+.band{background:#0c3321;color:#faf7f0;font-weight:500;letter-spacing:.02em}
+.bar{background:#e3e6da}.bar i{background:#0c3321}
+.sbody .kick{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:.95rem;color:#0c3321;text-transform:none;letter-spacing:0}
+.sbody h3{color:#0c3321;text-transform:lowercase;font-family:var(--body);font-weight:600;font-size:1.2rem;line-height:1.2}
+.opt{border:1px solid #dfe3d6;border-radius:18px;background:#fff;padding:10px 12px}
+.opt:hover{border-color:#0c3321}
+.opt.on{border-color:#0c3321;background:#fff;box-shadow:0 0 0 .5px #0c3321,0 0 0 4px rgba(12,51,33,.12)}
+.ph{background:#faf7f0;color:#0c3321;border-radius:12px}
+.cta{background:linear-gradient(#12422c,#0a2a1b);color:#faf7f0;border:1px solid #0c3321;border-radius:30px;font-weight:500;text-transform:lowercase;font-size:1.05rem}
+.card{border:1px solid #dfe3d6;border-radius:18px;background:#fff}
+.ops{display:flex;flex-direction:column;gap:9px}
+.ops.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.g2 .opt{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}
+.g2 .ph,.g2 .ph:has(img){flex:none;width:100%;height:96px;border-radius:0;padding:0}
+.g2 .tx{padding:8px 10px 10px;font-size:.82rem;line-height:1.25}
+.segs{display:flex;align-items:center;gap:8px;margin:12px 16px 0}
+.segs div{flex:1;display:flex;gap:3px}
+.segs i{flex:1;height:4px;border-radius:9px;background:#e3e6da}
+.segs i.on{background:#0c3321}
+.segs b{font-size:.7rem;font-weight:600;color:#5a695f}
+.award{border:1px solid #dfe3d6;border-radius:18px;background:#fff;padding:14px 12px;text-align:center}
+.award b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:1.35rem;font-weight:600;color:#0c3321}
+.award span{font-size:.75rem;color:#5a695f}
+.prod{height:190px;border-radius:18px;overflow:hidden;background:#ececec}
+.prod img{width:100%;height:100%;object-fit:contain;display:block}
+.load .prod{width:170px;height:170px;margin:0 auto}
+.rate{text-align:center;font-size:.85rem;color:#0c3321}.rate span{color:#5a695f}
+.kitc{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid #dfe3d6;border-radius:18px;background:#fff;padding:13px 12px 11px;color:#000}
+.kitc.on{border-color:#0c3321;box-shadow:0 0 0 .5px #0c3321,0 0 0 4px rgba(12,51,33,.12)}
+.kitc b{display:block;font-size:.95rem}.kitc small{display:block;font-size:.72rem;color:#5a695f}
+.kitc .kp{text-align:right;white-space:nowrap}
+.kitc .bdg{position:absolute;top:-9px;left:12px;background:#0c3321;color:#faf7f0;font-size:.58rem;font-weight:700;letter-spacing:.06em;padding:3px 9px;border-radius:999px}
+.sec{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:1rem;color:#0c3321;margin-top:10px}
+.stick{position:sticky;bottom:0;margin:8px -16px -14px;padding:10px 16px;background:#fff;border-top:1px solid #dfe3d6;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stick small{display:block;font-size:.7rem;color:#5a695f}.stick b{font-size:1rem}
+.stick .cta{margin:0;padding:10px 22px;width:auto}
+.load{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center}
+.load ul{list-style:none;margin:0;padding:0;font-size:.85rem;color:#0c3321}
+.load li{opacity:.25;padding:3px 0}
+.lbar{height:6px;border-radius:9px;background:#e3e6da;overflow:hidden}.lbar i{display:block;height:100%;width:100%;background:#0c3321;transform-origin:left}
+@media (prefers-reduced-motion:no-preference){
+ .lbar i{animation:fill 3s ease-out both}
+ .load li{animation:tick .4s both}
+ .prod.spin{animation:float 1.6s ease-in-out infinite}
+}
+@media (prefers-reduced-motion:reduce){.load li{opacity:1}}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes tick{to{opacity:1}}
+@keyframes float{50%{transform:translateY(-6px)}}
+.press{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;text-align:center}
+.press .stars{color:#0c3321;letter-spacing:.2em}
+.press hr{width:60px;border:0;border-top:1px solid #dfe3d6;margin:6px auto}
+.res2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.res2 figure{margin:0}
+.res2 img{width:100%;display:block;border-radius:12px}
+.res2 figcaption{font-size:.7rem;color:#5a695f;margin-top:3px;text-align:center}
+.kit{border:1px solid #0c3321;background:#fff;box-shadow:0 0 0 4px rgba(12,51,33,.12);position:relative}
+.kit .bdg{position:absolute;top:-10px;right:12px;background:#e3ecdf;color:#0c3321;font-size:.62rem;font-weight:700;letter-spacing:.06em;padding:3px 9px;border-radius:999px}
+.kit b{color:#000}
+.big{color:#0c3321}
+.tl span{background:#fff;border:1px solid #dfe3d6;border-radius:12px}.tl b{color:#0c3321}
+.real{border-radius:14px}
+.back{color:#0c3321}
+.nav{display:flex;gap:10px;margin-top:8px}
+.nav button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;font-weight:600}
+
+html,body{margin:0;background:#faf7f0;color:#000;font-size:17px}
+#screen{max-width:480px;margin:0 auto;min-height:100dvh;border-radius:0}
+.screen{border-radius:0;min-height:100dvh}
+a.cta{display:block;text-align:center;text-decoration:none}
+.cta{padding:15px}
+.g2 .ph,.g2 .ph:has(img){height:auto;aspect-ratio:7/5}
+.sbody{padding:12px 18px 18px;gap:11px}
+.sbody h3{font-size:1.35rem}
+.stick{margin:8px -18px -18px;padding:10px 18px}
+.band{font-size:.78rem;padding:9px 10px}
+</style>
+</head>
+<body>
+<main id="screen" class="screen"></main>
+<script>
+function rnd(s){return()=>(s=(s*1664525+1013904223)%4294967296)/4294967296}
+const SV=(vb,sw,h)=>`<svg viewBox="${vb}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${h}</svg>`;
+function brow(o){o=Object.assign({n:85,gaps:[],thin:1,pig:0,seed:7,end:1},o);const r=rnd(o.seed);let h='';
+ if(o.pig)h+=`<path d="M8 30C28 12 56 8 92 24C60 16 30 20 12 32Z" fill="currentColor" stroke="none" opacity="${o.pig}"/>`;
+ for(let k=0;k<o.n;k++){const t=r()*o.end,a=r(),b=r();if(o.gaps.some(g=>t>g[0]&&t<g[1]))continue;
+  const x=8+84*t,y=28-15*Math.sin(Math.PI*Math.pow(t,.8))-4*t,w=(1-t*.7)*12*o.thin,ang=(-80+95*t)*Math.PI/180,len=(7-3.5*t)*(.7+b*.6);
+  h+=`<path d="M${x.toFixed(1)} ${(y+(a-.5)*w).toFixed(1)}l${(Math.cos(ang)*len).toFixed(1)} ${(Math.sin(ang)*len).toFixed(1)}"/>`}
+ return SV('0 0 100 40',1.6,h)}
+function lash(full){let h='<path d="M14 28C34 12 66 12 86 28"/>';const n=full?17:9;
+ for(let k=0;k<n;k++){const t=k/(n-1),x=14+72*t,y=28-12*Math.sin(Math.PI*t),a=(-140+100*t)*Math.PI/180,l=full?9+(k%2)*2:4+(k%2);
+  h+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(a)*l).toFixed(1)} ${(Math.sin(a)*l).toFixed(1)}"/>`}
+ return SV('0 0 100 40',1.4,h)}
+const ic=(d,no)=>SV('0 0 24 24',1.7,`<path d="${d}"/>`+(no?'<path d="M4 4l16 16" stroke="#b3432f" stroke-width="2.2"/>':''));
+function pie(f){const a=2*Math.PI*f,x=12+9*Math.sin(a),y=12-9*Math.cos(a);
+ return SV('0 0 24 24',1.7,'<circle cx="12" cy="12" r="9"/>'+(f>=1?'<circle cx="12" cy="12" r="9" fill="currentColor"/>':`<path d="M12 12V3A9 9 0 ${f>.5?1:0} 1 ${x.toFixed(2)} ${y.toFixed(2)}Z" fill="currentColor"/>`))}
+const I={pinca:'M8 2l4 14 4-14M12 16v6',dna:'M8 2c0 5 8 5 8 10s-8 5-8 10M16 2c0 5-8 5-8 10s8 5 8 10M9 6h6M9 18h6M10 12h4',
+ bebe:'M5 13a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 6c0-2 2-2 2-3M9.5 12h.01M14.5 12h.01M9.5 15.5c1.5 1.3 3.5 1.3 5 0',
+ raio:'M13 2L5 14h6l-1 8 8-12h-6z',amp:'M6 2h12M6 22h12M7 2c0 6 10 6 10 10s-10 4-10 10M17 2c0 6-10 6-10 10s10 4 10 10',
+ agulha:'M4 20l3-1L18 8l-2-2L5 17zM14 6l2-2 4 4-2 2',int:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M9.5 9.5a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.3M12 17h.01',
+ lapis:'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',gota:'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z',
+ frasco:'M9 9h6v10a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2zM11 9V5h2v4M10 3h4v2h-4z',spray:'M8 9h8v12H8zM10 9V5h4v4M14 6h3M19 4v.01M20 6v.01M19 8v.01',
+ nada:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M8 12h8',
+ sair:'M6 21V4h9v17M4 21h16M12 12h.01',espelho:'M6 11a6 8 0 1 0 12 0a6 8 0 1 0-12 0M12 19v3M8 22h8',algodao:'M5 12a7 7 0 1 0 14 0a7 7 0 1 0-14 0M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
+ camera:'M4 8h4l2-3h4l2 3h4v11H4zM9 13a3 3 0 1 0 6 0a3 3 0 1 0-6 0',olho:'M2 12c3-6 17-6 20 0c-3 6-17 6-20 0M9.5 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0',
+ ok:'M4 12l5 5L20 6',sino:'M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4',relogio:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7v5l3 2'};
+const CHEIA=brow({n:130,seed:2});
+const B={falha:brow({gaps:[[.28,.42],[.6,.72]],seed:3}),rala:brow({n:24,thin:.8,seed:5}),fina:brow({n:55,thin:.45,end:.72,seed:9}),micro:brow({n:14,pig:.22,seed:11})};
+const PERFIS={
+ pinca:{b:B.falha,nome:'Pinça',n:'37 em cada 100',causa:'Você não perdeu seus fios para sempre. Anos de pinça enfraquecem a raiz, e ela para de produzir. O que falta é o estímulo certo no lugar certo.'},
+ nasc:{b:B.rala,nome:'Nascença',n:'22 em cada 100',causa:'Genética não é destino. Seus fios nascem finos e demoram a crescer, por isso a maquiagem virou rotina. Dá para fortalecer o que você tem e estimular o que não aparece.'},
+ fase:{b:B.fina,nome:'Fase difícil',n:'21 em cada 100',causa:'Seu corpo passou por muito, e a sobrancelha foi uma das primeiras a sentir. Não é falta de cuidado seu. É hora de devolver a ela o que essa fase levou.'},
+ micro:{b:B.micro,nome:'Micropigmentação',n:'15 em cada 100',causa:'Micropigmentação desenha, mas não faz nascer fio. Quando a cor desbota, a falha continua lá. O caminho agora é fio de verdade.'},
+ geral:{b:B.falha,nome:'Seu caso',n:'',causa:'Nem sempre existe um motivo só. O ponto em comum é uma raiz que parou de produzir e precisa de estímulo para voltar.'}
+};
+const MAPA=['pinca','nasc','fase','fase','fase','micro','geral'];
+const TENTOU=['Lápis e sombra cobrem a falha por um dia. No outro, ela está lá de novo.','Óleo hidrata o fio que já existe. Não faz nascer onde não tem.','Você já tentou tratar e se frustrou. Faz sentido desconfiar.','Tinta não é fio.','Você já tentou tratar e se frustrou. Faz sentido desconfiar.',''];
+const BA=[{f:'ba-falha.jpg',h:'Outras mulheres também tinham falhas que não fechavam',c:'Falha preenchendo em 30 dias. Foto real de cliente, da página do produto.'},
+ {f:'ba-fios.jpg',h:'Outras mulheres também tinham fios ralos e finos',c:'A mesma sobrancelha 60 dias depois, com mais fios. Foto real de cliente.'},
+ {f:'ba-fios.jpg',h:'Outras mulheres também viram a sobrancelha afinar',c:'A mesma sobrancelha 60 dias depois, com mais fios. Foto real de cliente. O ideal aqui é um caso de cliente mais velha.'},
+ {f:'',h:'Outras mulheres também passaram pela micropigmentação',c:'Avaliações reais da página do produto, resumidas. Falta uma foto de antes e depois deste caso.',t:'<b>Gabrielle, SP:</b> fez micropigmentação e removeu com laser. Viu resultado com um frasco e já está no segundo.<br><br><b>Silvia, SP:</b> também removeu a micro com laser. Usa há mais de um ano e diz que hoje a sobrancelha está natural.'},
+ {f:'ba-cilios.jpg',h:'Outras mulheres também queriam cílios mais cheios',c:'Fotos reais enviadas pela cliente Lanielle depois do uso. Ela conta que notou diferença também nos cílios. Falta a foto de antes.'}];
+const baImg=()=>{const b=BA[st.a.p1??0];return b.f?`<img class="real" src="img/${b.f}" alt="Foto real de cliente">`:`<div class="card">${b.t}</div>`};
+const TITULOS=['Seu plano para voltar a ter fios de verdade','Seu plano para parar de preencher todo dia','Seu plano para não depender mais de micropigmentação','Seu plano para sobrancelha e cílios mais cheios'];
+const T=[
+ {k:'p1',curto:'Incômodo',tag:'Tela 1 · Entrada do anúncio',h:'Começa pelo incômodo, com imagem',q:'O que mais te incomoda quando você se olha no espelho?',v:[0,1,2,3,4].map(i=>`<img src="img/q1-${i}.jpg" alt="" loading="lazy">`),
+  ops:['Falhas que não fecham','Fios ralos e finos','Sobrancelha que foi afinando com o tempo','Micropigmentação desbotando ou removida','Cílios fracos ou curtos'],
+  faz:'A primeira pergunta já é a página onde o anúncio cai. Ela é fácil de responder e faz a cliente se reconhecer antes de ler qualquer texto de venda.',
+  porque:'O espelho é o momento em que mais da metade das clientes decidiu procurar uma solução, então a pergunta recria esse momento.',
+  dt:'O que fez a cliente procurar uma solução',d:[['Percebeu as falhas no espelho',55],['Cansada de maquiagem diária',28],['Viu foto antiga',16],['Micro desbotando',14]],
+  ref:'Proper Jack usa foto do problema em cada alternativa, e a Javvy coloca imagem em quase todas as respostas. A Frøya também abre perguntando a maior preocupação.'},
+ {k:'p2',curto:'Causa',tag:'Tela 2 · Define o perfil',h:'A pergunta mais importante do funil',q:'Como sua sobrancelha chegou até aqui?',
+  ops:['Tirei demais com a pinça','Sempre foi rala, é de nascença','Caiu depois da gravidez','Caiu numa fase de muito estresse','Foi afinando na menopausa','Fiz micropigmentação e ela desbotou ou eu removi','Não sei dizer'],
+  faz:'A resposta coloca a cliente em um dos quatro perfis. Dali em diante o texto, o número e o antes e depois mudam conforme o perfil.',
+  porque:'A causa é o que mais separa as clientes na pesquisa. As alternativas estão na ordem de frequência.',
+  dt:'Causa principal das falhas, segundo as clientes',d:[['Excesso de pinça',37],['Genética, fios ralos',22],['Estresse, pós-parto, menopausa',21],['Micro desbotada',10],['Pós-remoção de micro',5]],
+  ref:'A Frøya faz a mesma coisa na terceira pergunta, com estresse, pós-parto e menopausa como alternativas.'},
+ {k:'v3',curto:'Você não está sozinha',tag:'Tela 3 · Validação, sem pergunta',h:'Prova real, logo no começo',apoio:1,
+  faz:'Mostra um antes e depois real de uma cliente com o mesmo incômodo que ela marcou na primeira pergunta. Abaixo, quantas clientes chegaram pelo mesmo motivo que ela marcou na segunda.',
+  porque:'O antes e depois foi o segundo elemento que mais fisgou as clientes nos anúncios. O Guia de Embaixadoras já orienta que a prova venha de alguém com a mesma causa.',
+  dt:'O que fez a cliente pensar "isso é para mim"',d:[['Fios reais, crescimento natural',61],['Antes e depois',39],['Amazônia e naturais',19],['Liberdade da micropigmentação',17]],
+  ref:'Proper Jack mostra antes e depois na terceira tela. A Javvy intercala telas de validação entre as perguntas.'},
+ {k:'p3',curto:'Tempo',tag:'Tela 4 · Pergunta 3',h:'Há quanto tempo o problema existe',q:'Há quanto tempo ela está assim?',
+  ops:['Menos de 1 ano','De 1 a 5 anos','Mais de 5 anos','Desde sempre'],
+  faz:'Mede o quanto a cliente já se conformou. A resposta entra no resumo da página de resultado.',
+  porque:'Esta pergunta não tem dado próprio na pesquisa. Ela vem da referência da Frøya, que pergunta quando a mudança foi notada.',
+  ref:'Frøya: segunda pergunta do funil.'},
+ {k:'ph',curto:'Hoje',tag:'x · Pergunta',h:'Como ela lida com a falha no dia a dia',q:'Como você lida com isso hoje?',v:[ic(I.lapis),ic(I.sair),ic(I.agulha),ic(I.nada)],
+  ops:['Preencho com lápis ou sombra todo dia','Só preencho quando vou sair','Tenho micropigmentação','Não faço nada, mas me incomoda'],
+  faz:'Pergunta de hábito, fácil de responder. Mostra o quanto a falha pesa na rotina e entra no resumo do resultado.',
+  porque:'Maquiagem é a tentativa mais comum entre as clientes, e o cansaço de usar todo dia foi o segundo maior gatilho de compra.',
+  dt:'Como as clientes lidavam com a falha antes',d:[['Usavam maquiagem para cobrir',42],['Cansaram da maquiagem diária',28],['Tinham micropigmentação',26]],
+  ref:'A Javvy abre com quatro perguntas de hábito antes de falar do problema.'},
+ {k:'p4',curto:'Já tentou',tag:'Tela 5 · Pergunta 4',h:'Reconhece a frustração dela',q:'O que você já tentou para resolver?',multi:1,v:[0,1,2,3,4,5].map(i=>`<img src="img/q5-${i}.jpg" alt="" loading="lazy">`),
+  ops:['Lápis, sombra ou gel todo dia','Óleo de rícino ou de coco','Sérum de outra marca','Micropigmentação ou microblading','Minoxidil','Ainda não tentei nada'],
+  faz:'É a única pergunta com várias respostas. O que ela marcar é repetido na tela de causa, com uma frase sobre por que aquilo não resolveu.',
+  porque:'72% das clientes já tinham tentado alguma coisa antes de comprar. Nomear a tentativa gera confiança antes de apresentar o produto.',
+  dt:'O que as clientes tentaram antes',d:[['Maquiagem',42],['Óleos naturais',29],['Séruns de outras marcas',28],['Micropigmentação',26],['Minoxidil',23],['Nada',18]],
+  ref:'O Guia de Embaixadoras chama essa etapa de "tentativas frustradas" e diz que é a que mais gera confiança.'},
+ {k:'pm',curto:'Momento',tag:'x · Pergunta',h:'A pergunta emocional do funil',q:'Em que momento isso mais te incomoda?',v:[ic(I.espelho),ic(I.algodao),ic(I.camera),ic(I.olho)],
+  ops:['De manhã, na frente do espelho','Quando tiro a maquiagem','Em fotos e selfies','Quando alguém repara'],
+  faz:'Faz a cliente lembrar do momento em que a falha mais pesa. É o que a oferta promete mudar.',
+  porque:'O espelho foi o gatilho de mais da metade das clientes. A ficha de narrativa da marca lista maquiagem, selfie, encontro e reunião como os momentos que o produto transforma.',
+  dt:'O que fez a cliente procurar uma solução',d:[['Percebeu as falhas no espelho',55],['Cansada de maquiagem diária',28],['Viu foto antiga',16]],
+  ref:'A Javvy pergunta quando a energia cai e quando a vontade de comer aperta: o problema colocado dentro do dia da pessoa.'},
+ {k:'p5',curto:'Desejo',tag:'Tela 6 · Pergunta 5',h:'Ela escolhe a própria promessa',q:'O que você mais quer daqui para frente?',v:[CHEIA,ic(I.lapis,1),ic(I.agulha,1),lash(1)],
+  ops:['Fios de verdade nascendo onde hoje tem falha','Parar de preencher a sobrancelha todo dia','Não depender mais de micropigmentação','Cílios mais cheios também'],
+  faz:'A resposta vira o título da página de resultado. Ela lê a promessa com as palavras que acabou de escolher.',
+  porque:'As alternativas são as mensagens que mais funcionaram nos anúncios, com "fios reais" na frente.',
+  dt:'O que fez a cliente pensar "isso é para mim"',d:[['Fios reais, crescimento natural',61],['Antes e depois',39],['Liberdade da micropigmentação',17],['Recuperar o que a pinça tirou',14]],
+  ref:'A Javvy termina com uma pergunta de preferência antes do resultado, para a pessoa já escolher algo.'},
+ {k:'pc',curto:'Compromisso',tag:'x · Pergunta',h:'Um pequeno sim antes da oferta',q:'Você consegue aplicar de manhã e à noite, todos os dias?',v:[ic(I.ok),ic(I.sino),ic(I.relogio)],
+  ops:['Sim, consigo','Consigo, se eu colocar um lembrete','Vou tentar'],
+  faz:'É a última pergunta. Quem diz sim para a rotina chega à oferta já se imaginando usando o produto.',
+  porque:'O sérum é de uso 2 vezes ao dia e o resultado depende de constância. Esta pergunta não vem da pesquisa, vem da prática dos funis de referência. É a primeira candidata a sair se a conclusão ficar baixa.',
+  ref:'É o micro-compromisso do método Ask. A Javvy faz algo parecido ao pedir a escolha do sabor antes de mostrar o preço.'},
+ {k:'m9',curto:'Reconhecimento',tag:'Pausa · Prêmios, sem pergunta',h:'Autoridade antes da oferta',apoio:1,
+  faz:'No estilo da tela da Forbes da Proper Jack: cinco estrelas, a frase "mais de 100 mil mulheres transformadas", a nota 4,9 e os nomes Vogue e Atualidade Cosmética, sem citar prêmio. Avança sozinha em poucos segundos ou no toque.',
+  porque:'Quem vem de anúncio nunca ouviu falar da L\'Amazonie. Um selo de fora, perto do fim, responde "essa marca é séria?" antes de ela ver o preço. Na loja entram as logos que já estão na seção "L\'Amazonie na mídia" da página inicial.',
+  ref:'A Proper Jack faz esta pausa com uma citação da Forbes, na penúltima etapa.'},
+ {k:'c7',curto:'Sua causa',tag:'Tela 7 · Causa, sem pergunta',h:'Explica por que aconteceu',apoio:1,
+  faz:'Depois de uma animação curta de análise, mostra o texto do perfil, uma frase sobre o que ela já tentou e uma linha sobre como o sérum age.',
+  porque:'É a tela que muda o nível de consciência: ela sai entendendo a causa, não só vendo um produto. Os textos seguem o tom recomendado na pesquisa para cada perfil.',
+  ref:'É a tela de "causa raiz" da Frøya, que vem logo antes da oferta.'},
+ {k:'ld',curto:'Montando',tag:'Pausa · Carregamento, sem pergunta',h:'O produto aparece enquanto a oferta é montada',apoio:1,
+  faz:'Por uns 3 segundos, o sérum aparece na tela com uma barra enchendo e três linhas que vão sendo marcadas: respostas analisadas, causa identificada, tratamento montado. Depois abre a oferta sozinha.',
+  porque:'A espera curta faz o resultado parecer calculado para ela, e não uma página pronta. É também o primeiro momento em que ela vê o produto.',
+  ref:'Modelado no carregamento da Proper Jack, que mostra o produto enquanto monta o link da oferta.'},
+ {k:'r8',curto:'Resultado',tag:'Tela 8 · Resultado e oferta',h:'Página de oferta completa, feita para ela',apoio:1,
+  faz:'Abre com o produto, a nota e três kits para escolher, com um marcado como recomendado. Depois vêm os resultados reais, o resumo das respostas dela, o que esperar, a rotina, os prêmios e o que vem junto. O botão de compra fica fixo no rodapé. Não pede email nem WhatsApp. Fecha com mais antes e depois reais de clientes. Não existe atalho para esta tela: ela só abre depois das respostas, para a oferta parecer feita para ela.',
+  porque:'Os preços, a linha do tempo, a garantia e os bônus são os que já estão na página do produto. A recomendação padrão é a oferta mais vendida do site hoje, Pague 2 e leve 3, que dá 90 dias de uso e cobre os 60 dias da garantia. As ofertas são as de Natal, vistas no site em 22/12/2026.',
+  ref:'Estrutura modelada na página de resultado da Proper Jack: três kits com um recomendado, resultados reais, resumo do diagnóstico, rotina, imprensa e botão fixo. Sem a assinatura e sem o pedido de email, que não usamos.'}
+];
+const KITS=[
+ {n:'Pague 2, leve 3',d:'3 séruns · 90 dias de uso',p:'249',u:'R$ 83 por sérum',tag:'RECOMENDADO PARA VOCÊ',c:'pague 2, leve 3'},
+ {n:'Pague 3, leve 4',d:'4 séruns + Protetor FPS 99',p:'329',u:'melhor preço',tag:'',c:'pague 3, leve 4'},
+ {n:'1 unidade',d:'1 sérum · 30 dias de uso',p:'159',u:'',tag:'',c:'1 unidade'}];
+const URLP='https://www.lamazonie.com.br/products/serum-fortalecedor-de-sobrancelhas?utm_source=quiz&utm_medium=teste&utm_campaign=diagnostico-sobrancelha';
+let st={i:0,a:{}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function perfil(){return PERFIS[MAPA[st.a.p2]??6]||PERFIS.geral}
+function corpo(t){
+ const p=perfil();
+ if(t.q){
+  const sel=st.a[t.k];const n=T.filter(x=>x.q).indexOf(t)+1;
+  let h=`<div class="kick">Pergunta ${n} de ${T.filter(x=>x.q).length}${n>6?' · quase lá':''}</div><h3>${esc(t.q)}</h3>`;
+  if(t.multi)h+='<div class="hint">Marque todas que já tentou</div>';
+  const g2=t.v&&String(t.v[0]).includes('<img');
+  h+=`<div class="ops${g2?' g2':''}">`;
+  t.ops.forEach((o,j)=>{const on=t.multi?(sel||[]).includes(j):sel===j;
+   h+=`<button class="opt${on?' on':''}" data-o="${j}">${t.v?`<span class="ph">${t.v[j]}</span>`:''}<span class="tx">${esc(o)}</span></button>`});
+  h+='</div>';
+  if(t.multi)h+=`<button class="cta" data-go="1" ${(sel||[]).length?'':'disabled'}>Continuar</button>`;
+  return h;
+ }
+ if(t.k==='v3'){
+  const b=BA[st.a.p1??0];
+  return `<div class="kick">Você não está sozinha</div><h3>${esc(b.h)}</h3>${baImg()}<div class="note">${esc(b.c)}</div>`+
+   (p.n?`<div class="card"><b>${p.n}</b> clientes nossas chegaram aqui pelo mesmo motivo que você.</div>`:`<div class="card">O sérum tem nota <b>4,9</b> em 314 avaliações de clientes.</div>`)+`
+   <button class="cta" data-go="1">Continuar</button>`;
+ }
+ if(t.k==='ld'){
+  return `<div class="load"><div class="prod spin"><img src="img/serum.jpg" alt=""></div>
+   <h3>montando seu tratamento</h3>
+   <div class="lbar"><i></i></div>
+   <ul><li style="animation-delay:.3s">respostas analisadas</li><li style="animation-delay:1.2s">causa identificada</li><li style="animation-delay:2.1s">tratamento montado</li></ul></div>
+   <button class="cta" data-go="1">Ver meu plano</button>`;
+ }
+ if(t.k==='m9'){
+  return `<div class="press"><div class="stars">★★★★★</div>
+   <h3>mais de 100 mil mulheres transformadas</h3>
+   <div class="note">Nota 4,9 das nossas clientes</div>
+   <hr>
+   <div class="note">Marca reconhecida por</div>
+   <div class="award"><b>Vogue</b></div>
+   <div class="award"><b>Atualidade Cosmética</b></div></div>
+   <button class="cta" data-go="1">Continuar</button>`;
+ }
+ if(t.k==='c7'){
+  const tt=(st.a.p4||[]).map(j=>TENTOU[j]).filter(Boolean);const frase=tt[0]||'';
+  return `<div class="kick">Sua causa · ${esc(p.nome)}</div><h3>Por que sua sobrancelha não preenche</h3>
+   <div class="card">${esc(p.causa)}</div>`+(frase?`<div class="card"><b>O que você já tentou:</b> ${esc(frase)}</div>`:'')+
+   `<div class="card"><b>Como o sérum age:</b> uma frase sobre a tecnologia, com o nome que for definido.</div>
+   <button class="cta" data-go="1">Ver meu plano</button>`;
+ }
+ const tit=TITULOS[st.a.p5??0];
+ const inc=T[0].ops[st.a.p1??0],cau=T[1].ops[st.a.p2??6],tem=T[3].ops[st.a.p3??1];
+ const K=KITS,ks=st.kit??0,k=K[ks];
+ return `<div class="kick">Seu diagnóstico está pronto</div><h3>${esc(tit)}</h3>
+  <div class="prod"><img src="img/serum.jpg" alt="Sérum L'Amazonie com a embalagem"></div>
+  <div class="rate"><b>4,9</b> ★★★★★ <span>mais de 100 mil mulheres transformadas</span></div>
+  <div class="note" style="text-align:center">Criamos 3 opções de tratamento para você</div>
+  ${K.map((x,j)=>`<button class="kitc${j===ks?' on':''}" data-kit="${j}">${x.tag?`<span class="bdg">${x.tag}</span>`:''}<span class="kn"><b>${x.n}</b><small>${x.d}</small></span><span class="kp"><b>R$ ${x.p}</b><small>${x.u}</small></span></button>`).join('')}
+  <a class="cta" href="${URLP}">comprar ${k.c}</a>
+  <div class="note" style="text-align:center">Garantia Mais Fios de 60 dias</div>
+  <div class="sec">Resultados reais</div>
+  ${baImg()}
+  <div class="res2"><figure><img src="img/ba-falha.jpg" alt="" loading="lazy"><figcaption>Falhas · 30 dias</figcaption></figure><figure><img src="img/ba-fios.jpg" alt="" loading="lazy"><figcaption>Fios ralos · 60 dias</figcaption></figure></div>
+  <div class="sec">Seu tratamento foi pensado para</div>
+  <div class="card"><b>Incômodo:</b> ${esc(inc)}<br><b>Causa:</b> ${esc(cau)}<br><b>Hoje:</b> ${esc(T.find(x=>x.k==='ph').ops[st.a.ph??0])}<br><b>Há quanto tempo:</b> ${esc(tem)}</div>
+  <div class="sec">O que esperar</div>
+  <div class="tl"><span><b>Semana 2</b>primeiros fios</span><span><b>Dia 30</b>falhas fechando</span><span><b>Dia 60</b>sem preencher</span></div>
+  <div class="sec">Sua rotina</div>
+  <div class="card"><b>Manhã e noite</b><br>Aplique o sérum na sobrancelha limpa, todos os dias.</div>
+  <div class="sec">Reconhecimento</div>
+  <div class="res2"><div class="award"><b>Vogue</b></div><div class="award"><b>Atualidade Cosmética</b></div></div>
+  <div class="sec">Vem junto com o seu kit</div>
+  <div class="tl"><span><b>5</b>e-books</span><span><b>15%</b>de cashback</span><span><b>60 dias</b>de garantia</span></div>
+  <div class="stick"><span><small>${k.n}</small><b>R$ ${k.p}</b></span><a class="cta" href="${URLP}">comprar</a></div>`;
+}
+function render(){
+ const t=T[st.i];
+ document.querySelector('#screen').innerHTML=`<div class="band">diagnóstico da sobrancelha · 90 segundos</div>
+  <div class="segs"><div>${T.map((x,j)=>`<i class="${j<=st.i?'on':''}"></i>`).join('')}</div><b>${st.i+1}/${T.length}</b></div>
+  ${st.i?'<button class="back" data-nav="-1">Voltar</button>':''}
+  <div class="sbody">${corpo(t)}</div>`;
+ window.scrollTo(0,0);
+ clearTimeout(window._ld);
+ if(t.k==='ld')window._ld=setTimeout(()=>{if(T[st.i].k==='ld')ir(st.i+1)},3300);
+}
+function ir(i){st.i=Math.max(0,Math.min(T.length-1,i));render()}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.s!==undefined)return ir(+b.dataset.s);
+ if(b.dataset.nav)return ir(st.i+ +b.dataset.nav);
+ if(b.dataset.go)return ir(st.i+1);
+ if(b.dataset.kit!==undefined){st.kit=+b.dataset.kit;return render()}
+ if(b.dataset.o!==undefined){const t=T[st.i],j=+b.dataset.o;
+  if(t.multi){let s=new Set(st.a[t.k]||[]);
+   if(j===t.ops.length-1)s=new Set(s.has(j)?[]:[j]);else{s.delete(t.ops.length-1);s.has(j)?s.delete(j):s.add(j)}
+   st.a[t.k]=[...s];render()}
+  else{st.a[t.k]=j;ir(st.i+1)}}
+});
+render();</script>
+</body>
+</html>
